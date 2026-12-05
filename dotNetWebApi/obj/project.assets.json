@@ -4242,11 +4242,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/dotNetWebApi.csproj",
+      "projectUniqueName": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/dotNetWebApi.csproj",
       "projectName": "dotNetWebApi",
-      "projectPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/dotNetWebApi.csproj",
+      "projectPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/dotNetWebApi.csproj",
       "packagesPath": "/home/md-saidul-bashar/.nuget/packages/",
-      "outputPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/obj/",
+      "outputPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/md-saidul-bashar/.nuget/NuGet/NuGet.Config"
@@ -4262,11 +4262,11 @@
         "net10.0": {
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Erp.Application.csproj": {
-              "projectPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Erp.Application.csproj"
+            "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Application/Erp.Application.csproj": {
+              "projectPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Application/Erp.Application.csproj"
             },
-            "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj": {
-              "projectPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj"
+            "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj": {
+              "projectPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj"
             }
           }
         }

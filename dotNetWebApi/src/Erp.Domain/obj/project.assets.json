@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj",
+      "projectUniqueName": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj",
       "projectName": "Erp.Domain",
-      "projectPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj",
+      "projectPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj",
       "packagesPath": "/home/md-saidul-bashar/.nuget/packages/",
-      "outputPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Domain/obj/",
+      "outputPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Domain/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/md-saidul-bashar/.nuget/NuGet/NuGet.Config"

@@ -1347,11 +1347,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj",
+      "projectUniqueName": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj",
       "projectName": "Erp.Infrastructure",
-      "projectPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj",
+      "projectPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Infrastructure/Erp.Infrastructure.csproj",
       "packagesPath": "/home/md-saidul-bashar/.nuget/packages/",
-      "outputPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/",
+      "outputPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Infrastructure/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/md-saidul-bashar/.nuget/NuGet/NuGet.Config"
@@ -1367,11 +1367,11 @@
         "net10.0": {
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Erp.Application.csproj": {
-              "projectPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Erp.Application.csproj"
+            "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Application/Erp.Application.csproj": {
+              "projectPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Application/Erp.Application.csproj"
             },
-            "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj": {
-              "projectPath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj"
+            "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj": {
+              "projectPath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj"
             }
           }
         }

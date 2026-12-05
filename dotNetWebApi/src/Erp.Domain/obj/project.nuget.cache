@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "vNFLnr01xv4=",
+  "dgSpecHash": "znPI0CPRSb0=",
   "success": true,
-  "projectFilePath": "/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj",
+  "projectFilePath": "/home/md-saidul-bashar/Documents/work/erp/dotNetWebApi/src/Erp.Domain/Erp.Domain.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }
