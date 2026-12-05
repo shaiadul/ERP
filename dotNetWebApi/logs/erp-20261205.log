@@ -2317,3 +2317,180 @@ SELECT EXISTS (
 2026-12-05 21:38:55.929 +06:00 [INF] HTTP GET /api/v1/sales responded 404 in 67.1027 ms
 2026-12-05 21:38:55.939 +06:00 [INF] Request finished HTTP/1.1 GET http://localhost:5049/api/v1/sales - 404 0 null 205.2604ms
 2026-12-05 21:38:55.945 +06:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5049/api/v1/sales, Response status code: 404
+2026-12-05 22:37:12.325 +06:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-05 22:37:13.544 +06:00 [DBG] The index {'UserId'} was not created on entity type 'UserRole' as the properties are already covered by the index {'UserId', 'RoleId'}.
+2026-12-05 22:37:13.549 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockLevel' as the properties are already covered by the index {'ProductId', 'WarehouseId'}.
+2026-12-05 22:37:13.549 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockMovement' as the properties are already covered by the index {'ProductId', 'OccurredAtUtc'}.
+2026-12-05 22:37:14.091 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 22:37:14.143 +06:00 [DBG] Creating DbConnection.
+2026-12-05 22:37:14.207 +06:00 [DBG] Created DbConnection. (59ms).
+2026-12-05 22:37:14.226 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:14.481 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:14.548 +06:00 [INF] Executed DbCommand (41ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-05 22:37:14.639 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:14.653 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (7ms).
+2026-12-05 22:37:14.676 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:14.677 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:14.702 +06:00 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-12-05 22:37:14.705 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:14.706 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 22:37:14.777 +06:00 [DBG] Compiling query expression: 
+'DbSet<Role>()
+    .Select(r => r.Name)'
+2026-12-05 22:37:15.325 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 22:37:15.379 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.379 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.383 +06:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Name"
+FROM "Roles" AS r
+WHERE NOT (r."IsDeleted")
+2026-12-05 22:37:15.415 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.416 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 22:37:15.421 +06:00 [DBG] Compiling query expression: 
+'DbSet<Account>()
+    .Select(a => a.Code)'
+2026-12-05 22:37:15.438 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 22:37:15.439 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.440 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.443 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Code"
+FROM "Accounts" AS a
+WHERE NOT (a."IsDeleted")
+2026-12-05 22:37:15.444 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.444 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 22:37:15.459 +06:00 [DBG] Compiling query expression: 
+'DbSet<User>()
+    .Any(u => u.Email == @adminEmail)'
+2026-12-05 22:37:15.498 +06:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail))) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail)), 
+            False, 
+            Parameter
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+            True, 
+            null, 
+            default(IPropertyBase), 
+            (dataReader, indexMap) => dataReader.GetBoolean(0)
+        ) }], 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-05 22:37:15.526 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.526 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.564 +06:00 [INF] Executed DbCommand (27ms) [Parameters=[@adminEmail='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted") AND u."Email" = @adminEmail)
+2026-12-05 22:37:15.577 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.577 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 22:37:15.591 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 22:37:15.596 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 22:37:15.599 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (2ms).
+2026-12-05 22:37:15.852 +06:00 [DBG] Hosting starting
+2026-12-05 22:37:15.865 +06:00 [INF] User profile is available. Using '/home/md-saidul-bashar/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-12-05 22:37:16.049 +06:00 [INF] Now listening on: http://localhost:5049
+2026-12-05 22:37:16.049 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 22:37:16.050 +06:00 [INF] Hosting environment: Development
+2026-12-05 22:37:16.050 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/erp/dotNetWebApi
+2026-12-05 22:37:16.051 +06:00 [DBG] Hosting started
