@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: erp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-erp_db}
+      POSTGRES_USER: ${POSTGRES_USER:-erp_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-erp_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - erp_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-erp_user} -d ${POSTGRES_DB:-erp_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: erp-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-erp_db};Username=${POSTGRES_USER:-erp_user};Password=${POSTGRES_PASSWORD:-erp_dev_password}
+      Jwt__Issuer: ${JWT_ISSUER:-dotNetWebApi.Erp}
+      Jwt__Audience: ${JWT_AUDIENCE:-dotNetWebApi.Erp.Clients}
+      Jwt__SecretKey: ${JWT_SECRET_KEY:-replace-with-secure-production-secret-at-least-32-chars}
+      Database__ApplyMigrationsOnStartup: "true"
+      OpenApi__Enabled: ${OPENAPI_ENABLED:-true}
+      Seed__AdminEmail: ${SEED_ADMIN_EMAIL:-admin@erp.local}
+      Seed__AdminPassword: ${SEED_ADMIN_PASSWORD:-Admin@12345!}
+    ports:
+      - "8080:8080"
+
+volumes:
+  erp_pgdata:
+

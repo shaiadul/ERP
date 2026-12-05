@@ -1,0 +1,429 @@
+2026-12-05 20:58:55.347 +06:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-05 20:58:59.049 +06:00 [INF] Seeded initial ERP Admin account: admin@erp.local
+2026-12-05 20:58:59.509 +06:00 [WRN] No XML encryptor configured. Key {80e847de-1d64-4a41-b6e7-109499b5950d} may be persisted to storage in unencrypted form.
+2026-12-05 20:58:59.621 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 20:58:59.621 +06:00 [INF] Hosting environment: Testing
+2026-12-05 20:58:59.622 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/dotNetWebApi
+2026-12-05 20:59:00.006 +06:00 [INF] HTTP GET /api/v1/inventory/products responded 401 in 102.2692 ms
+2026-12-05 20:59:01.331 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 1141.0440 ms
+2026-12-05 20:59:01.673 +06:00 [INF] HTTP POST /api/v1/auth/refresh responded 200 in 290.4747 ms
+2026-12-05 20:59:02.238 +06:00 [INF] HTTP POST /api/v1/auth/users responded 201 in 551.6379 ms
+2026-12-05 20:59:02.603 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 363.3035 ms
+2026-12-05 20:59:02.618 +06:00 [INF] HTTP GET /api/v1/accounting/accounts responded 403 in 8.6457 ms
+2026-12-05 20:59:02.810 +06:00 [INF] HTTP POST /api/v1/sales/customers responded 201 in 171.1187 ms
+2026-12-05 20:59:03.257 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 404.3525 ms
+2026-12-05 20:59:03.398 +06:00 [INF] HTTP POST /api/v1/inventory/warehouses responded 201 in 129.6872 ms
+2026-12-05 20:59:03.562 +06:00 [INF] HTTP POST /api/v1/inventory/products responded 201 in 156.1840 ms
+2026-12-05 20:59:03.755 +06:00 [INF] HTTP POST /api/v1/procurement/suppliers responded 201 in 173.4036 ms
+2026-12-05 20:59:04.343 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders responded 201 in 558.6270 ms
+2026-12-05 20:59:04.449 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders/e8339b7d-8cb7-49ab-8072-117d877c84cb/approve responded 200 in 87.9846 ms
+2026-12-05 20:59:05.009 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders/e8339b7d-8cb7-49ab-8072-117d877c84cb/receive responded 200 in 550.4794 ms
+2026-12-05 20:59:05.168 +06:00 [INF] HTTP GET /api/v1/inventory/stock responded 200 in 148.1035 ms
+2026-12-05 20:59:05.211 +06:00 [INF] HTTP POST /api/v1/sales/customers responded 201 in 9.3895 ms
+2026-12-05 20:59:05.688 +06:00 [INF] HTTP POST /api/v1/sales/orders responded 201 in 447.5405 ms
+2026-12-05 20:59:05.875 +06:00 [INF] HTTP POST /api/v1/sales/orders/d58a180a-8e9a-4311-aa2a-cdd48c903059/confirm responded 200 in 169.1145 ms
+2026-12-05 20:59:05.889 +06:00 [INF] HTTP GET /api/v1/inventory/stock responded 200 in 12.7450 ms
+2026-12-05 20:59:06.323 +06:00 [INF] HTTP POST /api/v1/sales/orders/d58a180a-8e9a-4311-aa2a-cdd48c903059/fulfill responded 200 in 424.1004 ms
+2026-12-05 20:59:06.565 +06:00 [INF] HTTP POST /api/v1/sales/invoices/064632dd-49ac-454f-81d7-3f1f911bdb29/payments responded 200 in 215.8416 ms
+2026-12-05 20:59:06.699 +06:00 [ERR] HTTP GET /api/v1/accounting/reports/trial-balance responded 500 in 120.3752 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<JournalEntryLine>()
+    .Where(j => j.IsDeleted == False)
+    .Join(
+        inner: DbSet<JournalEntry>()
+            .Where(j0 => j0.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j, "JournalEntryId"), 
+        innerKeySelector: j0 => EF.Property<Guid?>(j0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<JournalEntryLine, JournalEntry>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(j => (int)j.Inner.Status == 2)
+    .Join(
+        inner: DbSet<Account>()
+            .Where(a => a.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j.Outer, "AccountId"), 
+        innerKeySelector: a => EF.Property<Guid?>(a, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<TransparentIdentifier<JournalEntryLine, JournalEntry>, Account>(
+            Outer = o, 
+            Inner = i
+        ))
+    .GroupBy(j => new { 
+        AccountId = j.Outer.Outer.AccountId, 
+        Code = j.Inner.Code, 
+        Name = j.Inner.Name, 
+        Type = j.Inner.Type
+     })
+    .Select(g => new TrialBalanceRowDto(
+        g.Key.AccountId, 
+        g.Key.Code, 
+        g.Key.Name, 
+        g.Key.Type, 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit) - g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit)
+    ))
+    .OrderBy(e0 => e0.AccountCode)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutorExpression[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass11_0`1.<ExecuteCore>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteCore[TResult](Expression query, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Erp.Application.Modules.Accounting.AccountingService.GetTrialBalanceAsync(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Modules/Accounting/AccountingService.cs:line 275
+   at dotNetWebApi.Controllers.AccountingController.GetTrialBalance(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Controllers/AccountingController.cs:line 55
+   at lambda_method3147(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Program.<>c.<<<Main>$>b__0_10>d.MoveNext() in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Program.cs:line 170
+--- End of stack trace from previous location ---
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-12-05 20:59:06.728 +06:00 [ERR] Unhandled exception while processing GET /api/v1/accounting/reports/trial-balance
+System.InvalidOperationException: The LINQ expression 'DbSet<JournalEntryLine>()
+    .Where(j => j.IsDeleted == False)
+    .Join(
+        inner: DbSet<JournalEntry>()
+            .Where(j0 => j0.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j, "JournalEntryId"), 
+        innerKeySelector: j0 => EF.Property<Guid?>(j0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<JournalEntryLine, JournalEntry>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(j => (int)j.Inner.Status == 2)
+    .Join(
+        inner: DbSet<Account>()
+            .Where(a => a.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j.Outer, "AccountId"), 
+        innerKeySelector: a => EF.Property<Guid?>(a, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<TransparentIdentifier<JournalEntryLine, JournalEntry>, Account>(
+            Outer = o, 
+            Inner = i
+        ))
+    .GroupBy(j => new { 
+        AccountId = j.Outer.Outer.AccountId, 
+        Code = j.Inner.Code, 
+        Name = j.Inner.Name, 
+        Type = j.Inner.Type
+     })
+    .Select(g => new TrialBalanceRowDto(
+        g.Key.AccountId, 
+        g.Key.Code, 
+        g.Key.Name, 
+        g.Key.Type, 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit) - g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit)
+    ))
+    .OrderBy(e0 => e0.AccountCode)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutorExpression[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass11_0`1.<ExecuteCore>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteCore[TResult](Expression query, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Erp.Application.Modules.Accounting.AccountingService.GetTrialBalanceAsync(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Modules/Accounting/AccountingService.cs:line 275
+   at dotNetWebApi.Controllers.AccountingController.GetTrialBalance(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Controllers/AccountingController.cs:line 55
+   at lambda_method3147(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Program.<>c.<<<Main>$>b__0_10>d.MoveNext() in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Program.cs:line 170
+--- End of stack trace from previous location ---
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2026-12-05 20:59:07.181 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 375.1090 ms
+2026-12-05 20:59:07.250 +06:00 [INF] HTTP POST /api/v1/inventory/products responded 400 in 65.6878 ms
+2026-12-05 20:59:07.631 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 371.3630 ms
+2026-12-05 20:59:07.771 +06:00 [INF] HTTP POST /api/v1/hr/departments responded 201 in 131.0773 ms
+2026-12-05 20:59:08.026 +06:00 [INF] HTTP POST /api/v1/hr/employees responded 201 in 233.0808 ms
+2026-12-05 20:59:08.296 +06:00 [INF] HTTP POST /api/v1/hr/leave-requests responded 201 in 234.2145 ms
+2026-12-05 20:59:08.371 +06:00 [INF] HTTP POST /api/v1/hr/leave-requests/31525d6e-2b39-460c-8587-037dcacd440c/approve responded 200 in 63.0619 ms
+2026-12-05 20:59:08.788 +06:00 [INF] HTTP POST /api/v1/hr/payroll-runs responded 201 in 400.7805 ms
+2026-12-05 20:59:08.822 +06:00 [ERR] HTTP GET /api/v1/accounting/reports/trial-balance responded 500 in 17.9515 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<JournalEntryLine>()
+    .Where(j => j.IsDeleted == False)
+    .Join(
+        inner: DbSet<JournalEntry>()
+            .Where(j0 => j0.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j, "JournalEntryId"), 
+        innerKeySelector: j0 => EF.Property<Guid?>(j0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<JournalEntryLine, JournalEntry>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(j => (int)j.Inner.Status == 2)
+    .Join(
+        inner: DbSet<Account>()
+            .Where(a => a.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j.Outer, "AccountId"), 
+        innerKeySelector: a => EF.Property<Guid?>(a, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<TransparentIdentifier<JournalEntryLine, JournalEntry>, Account>(
+            Outer = o, 
+            Inner = i
+        ))
+    .GroupBy(j => new { 
+        AccountId = j.Outer.Outer.AccountId, 
+        Code = j.Inner.Code, 
+        Name = j.Inner.Name, 
+        Type = j.Inner.Type
+     })
+    .Select(g => new TrialBalanceRowDto(
+        g.Key.AccountId, 
+        g.Key.Code, 
+        g.Key.Name, 
+        g.Key.Type, 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit) - g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit)
+    ))
+    .OrderBy(e0 => e0.AccountCode)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutorExpression[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass11_0`1.<ExecuteCore>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteCore[TResult](Expression query, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Erp.Application.Modules.Accounting.AccountingService.GetTrialBalanceAsync(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Modules/Accounting/AccountingService.cs:line 275
+   at dotNetWebApi.Controllers.AccountingController.GetTrialBalance(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Controllers/AccountingController.cs:line 55
+   at lambda_method3147(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Program.<>c.<<<Main>$>b__0_10>d.MoveNext() in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Program.cs:line 170
+--- End of stack trace from previous location ---
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-12-05 20:59:08.827 +06:00 [ERR] Unhandled exception while processing GET /api/v1/accounting/reports/trial-balance
+System.InvalidOperationException: The LINQ expression 'DbSet<JournalEntryLine>()
+    .Where(j => j.IsDeleted == False)
+    .Join(
+        inner: DbSet<JournalEntry>()
+            .Where(j0 => j0.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j, "JournalEntryId"), 
+        innerKeySelector: j0 => EF.Property<Guid?>(j0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<JournalEntryLine, JournalEntry>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(j => (int)j.Inner.Status == 2)
+    .Join(
+        inner: DbSet<Account>()
+            .Where(a => a.IsDeleted == False), 
+        outerKeySelector: j => EF.Property<Guid?>(j.Outer, "AccountId"), 
+        innerKeySelector: a => EF.Property<Guid?>(a, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<TransparentIdentifier<JournalEntryLine, JournalEntry>, Account>(
+            Outer = o, 
+            Inner = i
+        ))
+    .GroupBy(j => new { 
+        AccountId = j.Outer.Outer.AccountId, 
+        Code = j.Inner.Code, 
+        Name = j.Inner.Name, 
+        Type = j.Inner.Type
+     })
+    .Select(g => new TrialBalanceRowDto(
+        g.Key.AccountId, 
+        g.Key.Code, 
+        g.Key.Name, 
+        g.Key.Type, 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit), 
+        g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Debit) - g
+            .AsQueryable()
+            .Sum(e => e.Outer.Outer.Credit)
+    ))
+    .OrderBy(e0 => e0.AccountCode)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutorExpression[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass11_0`1.<ExecuteCore>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteCore[TResult](Expression query, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Erp.Application.Modules.Accounting.AccountingService.GetTrialBalanceAsync(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/Modules/Accounting/AccountingService.cs:line 275
+   at dotNetWebApi.Controllers.AccountingController.GetTrialBalance(CancellationToken ct) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Controllers/AccountingController.cs:line 55
+   at lambda_method3147(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Program.<>c.<<<Main>$>b__0_10>d.MoveNext() in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Program.cs:line 170
+--- End of stack trace from previous location ---
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2026-12-05 20:59:08.899 +06:00 [INF] HTTP GET /health/live responded 200 in 59.3320 ms
+2026-12-05 20:59:08.916 +06:00 [INF] HTTP GET /health/ready responded 200 in 12.2232 ms
+2026-12-05 20:59:08.933 +06:00 [INF] Application is shutting down...
+2026-12-05 21:03:35.247 +06:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-05 21:03:38.053 +06:00 [INF] Seeded initial ERP Admin account: admin@erp.local
+2026-12-05 21:03:38.450 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 21:03:38.450 +06:00 [INF] Hosting environment: Testing
+2026-12-05 21:03:38.450 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/dotNetWebApi
+2026-12-05 21:03:38.780 +06:00 [INF] HTTP GET /api/v1/inventory/products responded 401 in 86.4114 ms
+2026-12-05 21:03:39.870 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 948.1240 ms
+2026-12-05 21:03:40.168 +06:00 [INF] HTTP POST /api/v1/auth/refresh responded 200 in 253.7875 ms
+2026-12-05 21:03:40.701 +06:00 [INF] HTTP POST /api/v1/auth/users responded 201 in 524.9497 ms
+2026-12-05 21:03:41.065 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 361.9231 ms
+2026-12-05 21:03:41.083 +06:00 [INF] HTTP GET /api/v1/accounting/accounts responded 403 in 6.9904 ms
+2026-12-05 21:03:41.272 +06:00 [INF] HTTP POST /api/v1/sales/customers responded 201 in 170.9457 ms
+2026-12-05 21:03:41.678 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 364.2218 ms
+2026-12-05 21:03:41.789 +06:00 [INF] HTTP POST /api/v1/inventory/warehouses responded 201 in 103.8854 ms
+2026-12-05 21:03:41.928 +06:00 [INF] HTTP POST /api/v1/inventory/products responded 201 in 127.2840 ms
+2026-12-05 21:03:42.118 +06:00 [INF] HTTP POST /api/v1/procurement/suppliers responded 201 in 175.9214 ms
+2026-12-05 21:03:42.630 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders responded 201 in 481.3188 ms
+2026-12-05 21:03:42.723 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders/e3735aec-a74a-4577-b74d-46166c53de6f/approve responded 200 in 74.4553 ms
+2026-12-05 21:03:43.172 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders/e3735aec-a74a-4577-b74d-46166c53de6f/receive responded 200 in 439.5916 ms
+2026-12-05 21:03:43.299 +06:00 [INF] HTTP GET /api/v1/inventory/stock responded 200 in 117.6223 ms
+2026-12-05 21:03:43.334 +06:00 [INF] HTTP POST /api/v1/sales/customers responded 201 in 9.8260 ms
+2026-12-05 21:03:43.789 +06:00 [INF] HTTP POST /api/v1/sales/orders responded 201 in 428.8180 ms
+2026-12-05 21:03:43.941 +06:00 [INF] HTTP POST /api/v1/sales/orders/73c97eeb-31fa-4c7e-875c-eee3543b13a4/confirm responded 200 in 139.5449 ms
+2026-12-05 21:03:43.953 +06:00 [INF] HTTP GET /api/v1/inventory/stock responded 200 in 10.2467 ms
+2026-12-05 21:03:44.319 +06:00 [INF] HTTP POST /api/v1/sales/orders/73c97eeb-31fa-4c7e-875c-eee3543b13a4/fulfill responded 200 in 358.6540 ms
+2026-12-05 21:03:44.519 +06:00 [INF] HTTP POST /api/v1/sales/invoices/c71c05ba-f655-4b17-a8f7-c35cd33db131/payments responded 200 in 179.9248 ms
+2026-12-05 21:03:44.601 +06:00 [INF] HTTP GET /api/v1/accounting/reports/trial-balance responded 200 in 63.2722 ms
+2026-12-05 21:03:44.991 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 370.6268 ms
+2026-12-05 21:03:45.082 +06:00 [INF] HTTP POST /api/v1/inventory/products responded 400 in 86.3167 ms
+2026-12-05 21:03:45.441 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 351.1470 ms
+2026-12-05 21:03:45.550 +06:00 [INF] HTTP POST /api/v1/hr/departments responded 201 in 103.2023 ms
+2026-12-05 21:03:45.786 +06:00 [INF] HTTP POST /api/v1/hr/employees responded 201 in 217.3419 ms
+2026-12-05 21:03:46.081 +06:00 [INF] HTTP POST /api/v1/hr/leave-requests responded 201 in 269.1857 ms
+2026-12-05 21:03:46.152 +06:00 [INF] HTTP POST /api/v1/hr/leave-requests/6ef23ab9-c023-47b3-b20a-db3d4e6bff95/approve responded 200 in 61.7327 ms
+2026-12-05 21:03:46.499 +06:00 [INF] HTTP POST /api/v1/hr/payroll-runs responded 201 in 333.0003 ms
+2026-12-05 21:03:46.515 +06:00 [INF] HTTP GET /api/v1/accounting/reports/trial-balance responded 200 in 4.7885 ms
+2026-12-05 21:03:46.567 +06:00 [INF] HTTP GET /health/live responded 200 in 46.3564 ms
+2026-12-05 21:03:46.582 +06:00 [INF] HTTP GET /health/ready responded 200 in 11.5989 ms
+2026-12-05 21:03:46.596 +06:00 [INF] Application is shutting down...
+2026-12-05 21:22:09.777 +06:00 [INF] Seeded initial ERP Admin account: admin@erp.local
+2026-12-05 21:22:10.177 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 21:22:10.178 +06:00 [INF] Hosting environment: Testing
+2026-12-05 21:22:10.178 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/dotNetWebApi
+2026-12-05 21:22:10.422 +06:00 [INF] HTTP GET /api/v1/inventory/products responded 401 in 65.7326 ms
+2026-12-05 21:22:11.425 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 881.6096 ms
+2026-12-05 21:22:11.686 +06:00 [INF] HTTP POST /api/v1/auth/refresh responded 200 in 223.6361 ms
+2026-12-05 21:22:12.175 +06:00 [INF] HTTP POST /api/v1/auth/users responded 201 in 484.1724 ms
+2026-12-05 21:22:12.517 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 339.5368 ms
+2026-12-05 21:22:12.530 +06:00 [INF] HTTP GET /api/v1/accounting/accounts responded 403 in 5.6769 ms
+2026-12-05 21:22:12.706 +06:00 [INF] HTTP POST /api/v1/sales/customers responded 201 in 162.1213 ms
+2026-12-05 21:22:13.077 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 339.3691 ms
+2026-12-05 21:22:13.167 +06:00 [INF] HTTP POST /api/v1/inventory/warehouses responded 201 in 82.7388 ms
+2026-12-05 21:22:13.277 +06:00 [INF] HTTP POST /api/v1/inventory/products responded 201 in 104.0769 ms
+2026-12-05 21:22:13.403 +06:00 [INF] HTTP POST /api/v1/procurement/suppliers responded 201 in 112.6194 ms
+2026-12-05 21:22:13.826 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders responded 201 in 402.0429 ms
+2026-12-05 21:22:13.904 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders/ed920c5e-c508-4dbb-ae49-bc0643c36e38/approve responded 200 in 63.4014 ms
+2026-12-05 21:22:14.278 +06:00 [INF] HTTP POST /api/v1/procurement/purchase-orders/ed920c5e-c508-4dbb-ae49-bc0643c36e38/receive responded 200 in 366.3789 ms
+2026-12-05 21:22:14.386 +06:00 [INF] HTTP GET /api/v1/inventory/stock responded 200 in 99.7685 ms
+2026-12-05 21:22:14.416 +06:00 [INF] HTTP POST /api/v1/sales/customers responded 201 in 7.8717 ms
+2026-12-05 21:22:14.775 +06:00 [INF] HTTP POST /api/v1/sales/orders responded 201 in 339.1811 ms
+2026-12-05 21:22:14.896 +06:00 [INF] HTTP POST /api/v1/sales/orders/f959a479-9709-4cc4-8e36-9f2c0d194b1c/confirm responded 200 in 110.2009 ms
+2026-12-05 21:22:14.903 +06:00 [INF] HTTP GET /api/v1/inventory/stock responded 200 in 6.1459 ms
+2026-12-05 21:22:15.211 +06:00 [INF] HTTP POST /api/v1/sales/orders/f959a479-9709-4cc4-8e36-9f2c0d194b1c/fulfill responded 200 in 299.6096 ms
+2026-12-05 21:22:15.386 +06:00 [INF] HTTP POST /api/v1/sales/invoices/0b5acc8f-8888-41b9-9347-c8a25c369b3a/payments responded 200 in 160.0123 ms
+2026-12-05 21:22:15.455 +06:00 [INF] HTTP GET /api/v1/accounting/reports/trial-balance responded 200 in 58.1801 ms
+2026-12-05 21:22:15.806 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 337.3626 ms
+2026-12-05 21:22:15.874 +06:00 [INF] HTTP POST /api/v1/inventory/products responded 400 in 64.8721 ms
+2026-12-05 21:22:16.215 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 333.5580 ms
+2026-12-05 21:22:16.300 +06:00 [INF] HTTP POST /api/v1/hr/departments responded 201 in 80.3538 ms
+2026-12-05 21:22:16.549 +06:00 [INF] HTTP POST /api/v1/hr/employees responded 201 in 225.6501 ms
+2026-12-05 21:22:16.734 +06:00 [INF] HTTP POST /api/v1/hr/leave-requests responded 201 in 164.0612 ms
+2026-12-05 21:22:16.802 +06:00 [INF] HTTP POST /api/v1/hr/leave-requests/8444197a-05f0-4179-9f6a-9b0b1041cd15/approve responded 200 in 55.7401 ms
+2026-12-05 21:22:17.090 +06:00 [INF] HTTP POST /api/v1/hr/payroll-runs responded 201 in 277.1677 ms
+2026-12-05 21:22:17.105 +06:00 [INF] HTTP GET /api/v1/accounting/reports/trial-balance responded 200 in 4.0776 ms
+2026-12-05 21:22:17.159 +06:00 [INF] HTTP GET /health/live responded 200 in 40.3075 ms
+2026-12-05 21:22:17.171 +06:00 [INF] HTTP GET /health/ready responded 200 in 8.6041 ms
+2026-12-05 21:22:17.183 +06:00 [INF] Application is shutting down...

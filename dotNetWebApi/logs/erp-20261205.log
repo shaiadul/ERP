@@ -1,0 +1,2319 @@
+2026-12-05 21:19:02.794 +06:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-05 21:19:04.351 +06:00 [DBG] The index {'UserId'} was not created on entity type 'UserRole' as the properties are already covered by the index {'UserId', 'RoleId'}.
+2026-12-05 21:19:04.356 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockLevel' as the properties are already covered by the index {'ProductId', 'WarehouseId'}.
+2026-12-05 21:19:04.357 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockMovement' as the properties are already covered by the index {'ProductId', 'OccurredAtUtc'}.
+2026-12-05 21:19:04.647 +06:00 [WRN] Entity 'Role' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-12-05 21:19:05.056 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:19:05.129 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:19:05.212 +06:00 [DBG] Created DbConnection. (78ms).
+2026-12-05 21:19:05.225 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:19:05.327 +06:00 [ERR] An error occurred using the connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:19:05.347 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:19:05.353 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:19:05.364 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (1ms).
+2026-12-05 21:19:05.366 +06:00 [FTL] Application terminated unexpectedly.
+Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5432
+ ---> System.Net.Sockets.SocketException (111): Connection refused
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|210_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlHistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetAppliedMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Erp.Infrastructure.Persistence.DbInitializer.InitializeDatabaseAsync(IServiceProvider services, Boolean applyMigrations) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/Persistence/DbInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Program.cs:line 160
+2026-12-05 21:22:26.114 +06:00 [FTL] Application terminated unexpectedly.
+System.InvalidOperationException: Jwt:SecretKey must be configured and at least 32 characters long.
+   at Program.<Main>$(String[] args) in /home/md-saidul-bashar/Documents/work/dotNetWebApi/Program.cs:line 156
+2026-12-05 21:26:52.830 +06:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-05 21:26:54.217 +06:00 [DBG] The index {'UserId'} was not created on entity type 'UserRole' as the properties are already covered by the index {'UserId', 'RoleId'}.
+2026-12-05 21:26:54.222 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockLevel' as the properties are already covered by the index {'ProductId', 'WarehouseId'}.
+2026-12-05 21:26:54.222 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockMovement' as the properties are already covered by the index {'ProductId', 'OccurredAtUtc'}.
+2026-12-05 21:26:54.946 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:26:55.007 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:26:55.084 +06:00 [DBG] Created DbConnection. (71ms).
+2026-12-05 21:26:55.103 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:55.393 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:55.477 +06:00 [ERR] Failed executing DbCommand (54ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-05 21:26:55.485 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:55.503 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (8ms).
+2026-12-05 21:26:55.512 +06:00 [INF] Applying 1 pending database migrations...
+2026-12-05 21:26:55.519 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:55.520 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:55.530 +06:00 [ERR] Failed executing DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-05 21:26:55.531 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:55.531 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:55.999 +06:00 [DBG] Migrating using database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:56.017 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:56.018 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:56.047 +06:00 [INF] Executed DbCommand (23ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-12-05 21:26:56.049 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:56.049 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:56.054 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:56.054 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:56.174 +06:00 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2026-12-05 21:26:56.182 +06:00 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2026-12-05 21:26:56.193 +06:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+    "MigrationId" character varying(150) NOT NULL,
+    "ProductVersion" character varying(32) NOT NULL,
+    CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY ("MigrationId")
+);
+2026-12-05 21:26:56.198 +06:00 [DBG] Committing transaction.
+2026-12-05 21:26:56.222 +06:00 [DBG] Committed transaction.
+2026-12-05 21:26:56.228 +06:00 [DBG] Disposing transaction.
+2026-12-05 21:26:56.246 +06:00 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2026-12-05 21:26:56.246 +06:00 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2026-12-05 21:26:56.250 +06:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+2026-12-05 21:26:56.257 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-05 21:26:56.279 +06:00 [INF] Applying migration '20261205145739_InitialCreate'.
+2026-12-05 21:26:56.471 +06:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Accounts" (
+    "Id" uuid NOT NULL,
+    "Code" character varying(20) NOT NULL,
+    "Name" character varying(150) NOT NULL,
+    "Type" integer NOT NULL,
+    "Description" text,
+    "IsActive" boolean NOT NULL,
+    "IsSystemAccount" boolean NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Accounts" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.475 +06:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AuditLogs" (
+    "Id" uuid NOT NULL,
+    "UserId" text,
+    "UserEmail" text,
+    "Action" character varying(32) NOT NULL,
+    "EntityName" character varying(128) NOT NULL,
+    "EntityId" character varying(64) NOT NULL,
+    "ChangesJson" text,
+    "TimestampUtc" timestamp with time zone NOT NULL,
+    CONSTRAINT "PK_AuditLogs" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.480 +06:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Customers" (
+    "Id" uuid NOT NULL,
+    "Code" character varying(30) NOT NULL,
+    "Name" character varying(200) NOT NULL,
+    "Email" character varying(256) NOT NULL,
+    "Phone" text,
+    "BillingAddress" text,
+    "CreditLimit" numeric(18,2) NOT NULL,
+    "IsActive" boolean NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Customers" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.487 +06:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Departments" (
+    "Id" uuid NOT NULL,
+    "Code" character varying(20) NOT NULL,
+    "Name" character varying(150) NOT NULL,
+    "Description" text,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Departments" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.495 +06:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "JournalEntries" (
+    "Id" uuid NOT NULL,
+    "EntryNumber" character varying(50) NOT NULL,
+    "EntryDateUtc" timestamp with time zone NOT NULL,
+    "Description" character varying(300) NOT NULL,
+    "Reference" character varying(100),
+    "Status" integer NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_JournalEntries" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.504 +06:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "PayrollRuns" (
+    "Id" uuid NOT NULL,
+    "PeriodYear" integer NOT NULL,
+    "PeriodMonth" integer NOT NULL,
+    "Status" integer NOT NULL,
+    "ProcessedAtUtc" timestamp with time zone,
+    "TotalGross" numeric(18,2) NOT NULL,
+    "TotalDeductions" numeric(18,2) NOT NULL,
+    "TotalNet" numeric(18,2) NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_PayrollRuns" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.511 +06:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Products" (
+    "Id" uuid NOT NULL,
+    "Sku" character varying(50) NOT NULL,
+    "Name" character varying(200) NOT NULL,
+    "Description" text,
+    "Category" character varying(100) NOT NULL,
+    "UnitOfMeasure" character varying(20) NOT NULL,
+    "UnitCost" numeric(18,2) NOT NULL,
+    "UnitPrice" numeric(18,2) NOT NULL,
+    "ReorderLevel" numeric(18,4) NOT NULL,
+    "IsActive" boolean NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Products" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.517 +06:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Roles" (
+    "Id" uuid NOT NULL,
+    "Name" character varying(64) NOT NULL,
+    "Description" character varying(256),
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Roles" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.522 +06:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Suppliers" (
+    "Id" uuid NOT NULL,
+    "Code" character varying(30) NOT NULL,
+    "Name" character varying(200) NOT NULL,
+    "Email" character varying(256) NOT NULL,
+    "Phone" text,
+    "Address" text,
+    "PaymentTermsDays" integer NOT NULL,
+    "IsActive" boolean NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Suppliers" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.527 +06:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" uuid NOT NULL,
+    "Email" character varying(256) NOT NULL,
+    "FullName" character varying(200) NOT NULL,
+    "PasswordHash" character varying(256) NOT NULL,
+    "IsActive" boolean NOT NULL,
+    "RefreshTokenHash" character varying(256),
+    "RefreshTokenExpiresAtUtc" timestamp with time zone,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Users" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.533 +06:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Warehouses" (
+    "Id" uuid NOT NULL,
+    "Code" character varying(30) NOT NULL,
+    "Name" character varying(150) NOT NULL,
+    "Location" character varying(250),
+    "IsActive" boolean NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Warehouses" PRIMARY KEY ("Id")
+);
+2026-12-05 21:26:56.541 +06:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Employees" (
+    "Id" uuid NOT NULL,
+    "EmployeeNumber" character varying(30) NOT NULL,
+    "FirstName" character varying(100) NOT NULL,
+    "LastName" character varying(100) NOT NULL,
+    "Email" character varying(256) NOT NULL,
+    "Phone" text,
+    "DepartmentId" uuid NOT NULL,
+    "JobTitle" character varying(150) NOT NULL,
+    "HireDate" date NOT NULL,
+    "BaseSalary" numeric(18,2) NOT NULL,
+    "Status" integer NOT NULL,
+    "UserId" uuid,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Employees" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_Employees_Departments_DepartmentId" FOREIGN KEY ("DepartmentId") REFERENCES "Departments" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.548 +06:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "JournalEntryLines" (
+    "Id" uuid NOT NULL,
+    "JournalEntryId" uuid NOT NULL,
+    "AccountId" uuid NOT NULL,
+    "Debit" numeric(18,2) NOT NULL,
+    "Credit" numeric(18,2) NOT NULL,
+    "Description" text,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_JournalEntryLines" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_JournalEntryLines_Accounts_AccountId" FOREIGN KEY ("AccountId") REFERENCES "Accounts" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_JournalEntryLines_JournalEntries_JournalEntryId" FOREIGN KEY ("JournalEntryId") REFERENCES "JournalEntries" ("Id") ON DELETE CASCADE
+);
+2026-12-05 21:26:56.557 +06:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserRoles" (
+    "UserId" uuid NOT NULL,
+    "RoleId" uuid NOT NULL,
+    CONSTRAINT "PK_UserRoles" PRIMARY KEY ("UserId", "RoleId"),
+    CONSTRAINT "FK_UserRoles_Roles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "Roles" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_UserRoles_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2026-12-05 21:26:56.566 +06:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "PurchaseOrders" (
+    "Id" uuid NOT NULL,
+    "OrderNumber" character varying(50) NOT NULL,
+    "SupplierId" uuid NOT NULL,
+    "WarehouseId" uuid NOT NULL,
+    "Status" integer NOT NULL,
+    "OrderDateUtc" timestamp with time zone NOT NULL,
+    "ExpectedDateUtc" timestamp with time zone,
+    "TotalAmount" numeric(18,2) NOT NULL,
+    "Notes" text,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_PurchaseOrders" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_PurchaseOrders_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_PurchaseOrders_Warehouses_WarehouseId" FOREIGN KEY ("WarehouseId") REFERENCES "Warehouses" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.589 +06:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "SalesOrders" (
+    "Id" uuid NOT NULL,
+    "OrderNumber" character varying(50) NOT NULL,
+    "CustomerId" uuid NOT NULL,
+    "WarehouseId" uuid NOT NULL,
+    "Status" integer NOT NULL,
+    "OrderDateUtc" timestamp with time zone NOT NULL,
+    "TotalAmount" numeric(18,2) NOT NULL,
+    "Notes" text,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_SalesOrders" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_SalesOrders_Customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES "Customers" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_SalesOrders_Warehouses_WarehouseId" FOREIGN KEY ("WarehouseId") REFERENCES "Warehouses" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.598 +06:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "StockLevels" (
+    "Id" uuid NOT NULL,
+    "ProductId" uuid NOT NULL,
+    "WarehouseId" uuid NOT NULL,
+    "QuantityOnHand" numeric(18,4) NOT NULL,
+    "QuantityReserved" numeric(18,4) NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_StockLevels" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_StockLevels_Products_ProductId" FOREIGN KEY ("ProductId") REFERENCES "Products" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_StockLevels_Warehouses_WarehouseId" FOREIGN KEY ("WarehouseId") REFERENCES "Warehouses" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.609 +06:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "StockMovements" (
+    "Id" uuid NOT NULL,
+    "ProductId" uuid NOT NULL,
+    "WarehouseId" uuid NOT NULL,
+    "MovementType" integer NOT NULL,
+    "Quantity" numeric(18,4) NOT NULL,
+    "ReferenceType" character varying(50),
+    "ReferenceId" uuid,
+    "Notes" text,
+    "OccurredAtUtc" timestamp with time zone NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_StockMovements" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_StockMovements_Products_ProductId" FOREIGN KEY ("ProductId") REFERENCES "Products" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_StockMovements_Warehouses_WarehouseId" FOREIGN KEY ("WarehouseId") REFERENCES "Warehouses" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.617 +06:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "LeaveRequests" (
+    "Id" uuid NOT NULL,
+    "EmployeeId" uuid NOT NULL,
+    "LeaveType" integer NOT NULL,
+    "StartDate" date NOT NULL,
+    "EndDate" date NOT NULL,
+    "Reason" character varying(500),
+    "Status" integer NOT NULL,
+    "ReviewedBy" text,
+    "ReviewedAtUtc" timestamp with time zone,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_LeaveRequests" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_LeaveRequests_Employees_EmployeeId" FOREIGN KEY ("EmployeeId") REFERENCES "Employees" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.625 +06:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Payslips" (
+    "Id" uuid NOT NULL,
+    "PayrollRunId" uuid NOT NULL,
+    "EmployeeId" uuid NOT NULL,
+    "BaseSalary" numeric(18,2) NOT NULL,
+    "Bonus" numeric(18,2) NOT NULL,
+    "Deductions" numeric(18,2) NOT NULL,
+    "NetPay" numeric(18,2) NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Payslips" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_Payslips_Employees_EmployeeId" FOREIGN KEY ("EmployeeId") REFERENCES "Employees" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_Payslips_PayrollRuns_PayrollRunId" FOREIGN KEY ("PayrollRunId") REFERENCES "PayrollRuns" ("Id") ON DELETE CASCADE
+);
+2026-12-05 21:26:56.633 +06:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "PurchaseOrderLines" (
+    "Id" uuid NOT NULL,
+    "PurchaseOrderId" uuid NOT NULL,
+    "ProductId" uuid NOT NULL,
+    "QuantityOrdered" numeric(18,4) NOT NULL,
+    "QuantityReceived" numeric(18,4) NOT NULL,
+    "UnitCost" numeric(18,2) NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_PurchaseOrderLines" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_PurchaseOrderLines_Products_ProductId" FOREIGN KEY ("ProductId") REFERENCES "Products" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_PurchaseOrderLines_PurchaseOrders_PurchaseOrderId" FOREIGN KEY ("PurchaseOrderId") REFERENCES "PurchaseOrders" ("Id") ON DELETE CASCADE
+);
+2026-12-05 21:26:56.645 +06:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Invoices" (
+    "Id" uuid NOT NULL,
+    "InvoiceNumber" character varying(50) NOT NULL,
+    "SalesOrderId" uuid NOT NULL,
+    "CustomerId" uuid NOT NULL,
+    "Status" integer NOT NULL,
+    "IssueDateUtc" timestamp with time zone NOT NULL,
+    "DueDateUtc" timestamp with time zone NOT NULL,
+    "SubTotal" numeric(18,2) NOT NULL,
+    "TaxAmount" numeric(18,2) NOT NULL,
+    "TotalAmount" numeric(18,2) NOT NULL,
+    "AmountPaid" numeric(18,2) NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Invoices" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_Invoices_Customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES "Customers" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_Invoices_SalesOrders_SalesOrderId" FOREIGN KEY ("SalesOrderId") REFERENCES "SalesOrders" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.654 +06:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "SalesOrderLines" (
+    "Id" uuid NOT NULL,
+    "SalesOrderId" uuid NOT NULL,
+    "ProductId" uuid NOT NULL,
+    "Quantity" numeric(18,4) NOT NULL,
+    "UnitPrice" numeric(18,2) NOT NULL,
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_SalesOrderLines" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_SalesOrderLines_Products_ProductId" FOREIGN KEY ("ProductId") REFERENCES "Products" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_SalesOrderLines_SalesOrders_SalesOrderId" FOREIGN KEY ("SalesOrderId") REFERENCES "SalesOrders" ("Id") ON DELETE CASCADE
+);
+2026-12-05 21:26:56.660 +06:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Payments" (
+    "Id" uuid NOT NULL,
+    "InvoiceId" uuid NOT NULL,
+    "Amount" numeric(18,2) NOT NULL,
+    "PaymentDateUtc" timestamp with time zone NOT NULL,
+    "Method" integer NOT NULL,
+    "Reference" character varying(100),
+    "CreatedAtUtc" timestamp with time zone NOT NULL,
+    "CreatedBy" text,
+    "UpdatedAtUtc" timestamp with time zone,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL,
+    "DeletedAtUtc" timestamp with time zone,
+    CONSTRAINT "PK_Payments" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_Payments_Invoices_InvoiceId" FOREIGN KEY ("InvoiceId") REFERENCES "Invoices" ("Id") ON DELETE RESTRICT
+);
+2026-12-05 21:26:56.662 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Accounts_Code" ON "Accounts" ("Code");
+2026-12-05 21:26:56.665 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AuditLogs_EntityName_EntityId" ON "AuditLogs" ("EntityName", "EntityId");
+2026-12-05 21:26:56.669 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AuditLogs_TimestampUtc" ON "AuditLogs" ("TimestampUtc");
+2026-12-05 21:26:56.671 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Customers_Code" ON "Customers" ("Code");
+2026-12-05 21:26:56.673 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Departments_Code" ON "Departments" ("Code");
+2026-12-05 21:26:56.676 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Employees_DepartmentId" ON "Employees" ("DepartmentId");
+2026-12-05 21:26:56.678 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Employees_Email" ON "Employees" ("Email");
+2026-12-05 21:26:56.680 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Employees_EmployeeNumber" ON "Employees" ("EmployeeNumber");
+2026-12-05 21:26:56.682 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Invoices_CustomerId" ON "Invoices" ("CustomerId");
+2026-12-05 21:26:56.686 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Invoices_InvoiceNumber" ON "Invoices" ("InvoiceNumber");
+2026-12-05 21:26:56.688 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Invoices_SalesOrderId" ON "Invoices" ("SalesOrderId");
+2026-12-05 21:26:56.690 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_JournalEntries_EntryNumber" ON "JournalEntries" ("EntryNumber");
+2026-12-05 21:26:56.692 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_JournalEntryLines_AccountId" ON "JournalEntryLines" ("AccountId");
+2026-12-05 21:26:56.695 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_JournalEntryLines_JournalEntryId" ON "JournalEntryLines" ("JournalEntryId");
+2026-12-05 21:26:56.697 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_LeaveRequests_EmployeeId" ON "LeaveRequests" ("EmployeeId");
+2026-12-05 21:26:56.699 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Payments_InvoiceId" ON "Payments" ("InvoiceId");
+2026-12-05 21:26:56.702 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_PayrollRuns_PeriodYear_PeriodMonth" ON "PayrollRuns" ("PeriodYear", "PeriodMonth");
+2026-12-05 21:26:56.703 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Payslips_EmployeeId" ON "Payslips" ("EmployeeId");
+2026-12-05 21:26:56.705 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Payslips_PayrollRunId" ON "Payslips" ("PayrollRunId");
+2026-12-05 21:26:56.707 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Products_Sku" ON "Products" ("Sku");
+2026-12-05 21:26:56.709 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_PurchaseOrderLines_ProductId" ON "PurchaseOrderLines" ("ProductId");
+2026-12-05 21:26:56.712 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_PurchaseOrderLines_PurchaseOrderId" ON "PurchaseOrderLines" ("PurchaseOrderId");
+2026-12-05 21:26:56.715 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_PurchaseOrders_OrderNumber" ON "PurchaseOrders" ("OrderNumber");
+2026-12-05 21:26:56.717 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_PurchaseOrders_SupplierId" ON "PurchaseOrders" ("SupplierId");
+2026-12-05 21:26:56.719 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_PurchaseOrders_WarehouseId" ON "PurchaseOrders" ("WarehouseId");
+2026-12-05 21:26:56.722 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Roles_Name" ON "Roles" ("Name");
+2026-12-05 21:26:56.724 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_SalesOrderLines_ProductId" ON "SalesOrderLines" ("ProductId");
+2026-12-05 21:26:56.726 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_SalesOrderLines_SalesOrderId" ON "SalesOrderLines" ("SalesOrderId");
+2026-12-05 21:26:56.729 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_SalesOrders_CustomerId" ON "SalesOrders" ("CustomerId");
+2026-12-05 21:26:56.732 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_SalesOrders_OrderNumber" ON "SalesOrders" ("OrderNumber");
+2026-12-05 21:26:56.735 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_SalesOrders_WarehouseId" ON "SalesOrders" ("WarehouseId");
+2026-12-05 21:26:56.738 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_StockLevels_ProductId_WarehouseId" ON "StockLevels" ("ProductId", "WarehouseId");
+2026-12-05 21:26:56.740 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_StockLevels_WarehouseId" ON "StockLevels" ("WarehouseId");
+2026-12-05 21:26:56.742 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_StockMovements_ProductId_OccurredAtUtc" ON "StockMovements" ("ProductId", "OccurredAtUtc");
+2026-12-05 21:26:56.744 +06:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_StockMovements_WarehouseId" ON "StockMovements" ("WarehouseId");
+2026-12-05 21:26:56.746 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Suppliers_Code" ON "Suppliers" ("Code");
+2026-12-05 21:26:56.749 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UserRoles_RoleId" ON "UserRoles" ("RoleId");
+2026-12-05 21:26:56.752 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
+2026-12-05 21:26:56.754 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Warehouses_Code" ON "Warehouses" ("Code");
+2026-12-05 21:26:56.756 +06:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261205145739_InitialCreate', '10.0.15');
+2026-12-05 21:26:56.756 +06:00 [DBG] Committing transaction.
+2026-12-05 21:26:56.764 +06:00 [DBG] Committed transaction.
+2026-12-05 21:26:56.764 +06:00 [DBG] Disposing transaction.
+2026-12-05 21:26:56.769 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:56.770 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:56.906 +06:00 [DBG] Compiling query expression: 
+'DbSet<Role>()
+    .Select(r => r.Name)'
+2026-12-05 21:26:57.420 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:26:57.477 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:57.478 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:57.480 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Name"
+FROM "Roles" AS r
+WHERE NOT (r."IsDeleted")
+2026-12-05 21:26:57.570 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:57.570 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:57.748 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.752 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.753 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.753 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.753 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.753 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.753 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.768 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:57.815 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:26:57.974 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.974 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.974 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.974 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.974 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.975 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.975 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:57.979 +06:00 [DBG] SaveChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:57.980 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:57.982 +06:00 [DBG] The unchanged property 'Role.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.985 +06:00 [DBG] The unchanged property 'Role.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.986 +06:00 [DBG] The unchanged property 'Role.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.987 +06:00 [DBG] The unchanged property 'Role.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:57.987 +06:00 [DBG] The unchanged property 'Role.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.004 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:26:58.115 +06:00 [DBG] Executing 14 update commands as a batch.
+2026-12-05 21:26:58.117 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.117 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.117 +06:00 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2026-12-05 21:26:58.117 +06:00 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2026-12-05 21:26:58.171 +06:00 [INF] Executed DbCommand (40ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?', @p3='?', @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?', @p8='?' (DbType = Guid), @p9='?', @p10='?', @p11='?', @p12='?', @p13='?' (DbType = DateTime), @p14='?', @p15='?', @p16='?' (DbType = Guid), @p17='?', @p18='?', @p19='?', @p20='?', @p21='?' (DbType = DateTime), @p22='?', @p23='?', @p24='?' (DbType = Guid), @p25='?', @p26='?', @p27='?', @p28='?', @p29='?' (DbType = DateTime), @p30='?', @p31='?', @p32='?' (DbType = Guid), @p33='?', @p34='?', @p35='?', @p36='?', @p37='?' (DbType = DateTime), @p38='?', @p39='?', @p40='?' (DbType = Guid), @p41='?', @p42='?', @p43='?', @p44='?', @p45='?' (DbType = DateTime), @p46='?', @p47='?', @p48='?' (DbType = Guid), @p49='?', @p50='?', @p51='?', @p52='?', @p53='?' (DbType = DateTime), @p54='?', @p55='?', @p56='?' (DbType = Guid), @p57='?' (DbType = DateTime), @p58='?', @p59='?' (DbType = DateTime), @p60='?', @p61='?' (DbType = Boolean), @p62='?', @p63='?' (DbType = DateTime), @p64='?', @p65='?' (DbType = Guid), @p66='?' (DbType = DateTime), @p67='?', @p68='?' (DbType = DateTime), @p69='?', @p70='?' (DbType = Boolean), @p71='?', @p72='?' (DbType = DateTime), @p73='?', @p74='?' (DbType = Guid), @p75='?' (DbType = DateTime), @p76='?', @p77='?' (DbType = DateTime), @p78='?', @p79='?' (DbType = Boolean), @p80='?', @p81='?' (DbType = DateTime), @p82='?', @p83='?' (DbType = Guid), @p84='?' (DbType = DateTime), @p85='?', @p86='?' (DbType = DateTime), @p87='?', @p88='?' (DbType = Boolean), @p89='?', @p90='?' (DbType = DateTime), @p91='?', @p92='?' (DbType = Guid), @p93='?' (DbType = DateTime), @p94='?', @p95='?' (DbType = DateTime), @p96='?', @p97='?' (DbType = Boolean), @p98='?', @p99='?' (DbType = DateTime), @p100='?', @p101='?' (DbType = Guid), @p102='?' (DbType = DateTime), @p103='?', @p104='?' (DbType = DateTime), @p105='?', @p106='?' (DbType = Boolean), @p107='?', @p108='?' (DbType = DateTime), @p109='?', @p110='?' (DbType = Guid), @p111='?' (DbType = DateTime), @p112='?', @p113='?' (DbType = DateTime), @p114='?', @p115='?' (DbType = Boolean), @p116='?', @p117='?' (DbType = DateTime), @p118='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55);
+INSERT INTO "Roles" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsDeleted", "Name", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63, @p64);
+INSERT INTO "Roles" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsDeleted", "Name", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p65, @p66, @p67, @p68, @p69, @p70, @p71, @p72, @p73);
+INSERT INTO "Roles" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsDeleted", "Name", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p74, @p75, @p76, @p77, @p78, @p79, @p80, @p81, @p82);
+INSERT INTO "Roles" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsDeleted", "Name", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p83, @p84, @p85, @p86, @p87, @p88, @p89, @p90, @p91);
+INSERT INTO "Roles" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsDeleted", "Name", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, @p100);
+INSERT INTO "Roles" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsDeleted", "Name", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p101, @p102, @p103, @p104, @p105, @p106, @p107, @p108, @p109);
+INSERT INTO "Roles" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsDeleted", "Name", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p110, @p111, @p112, @p113, @p114, @p115, @p116, @p117, @p118);
+2026-12-05 21:26:58.179 +06:00 [DBG] Committing transaction.
+2026-12-05 21:26:58.186 +06:00 [DBG] Committed transaction.
+2026-12-05 21:26:58.187 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.188 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:58.188 +06:00 [DBG] Disposing transaction.
+2026-12-05 21:26:58.205 +06:00 [DBG] An entity of type 'Role' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.205 +06:00 [DBG] An entity of type 'Role' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.205 +06:00 [DBG] An entity of type 'Role' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.206 +06:00 [DBG] An entity of type 'Role' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.206 +06:00 [DBG] An entity of type 'Role' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.206 +06:00 [DBG] An entity of type 'Role' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.206 +06:00 [DBG] An entity of type 'Role' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.206 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.206 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.206 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.207 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.207 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.207 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.207 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.220 +06:00 [DBG] SaveChanges completed for 'ErpDbContext' with 14 entities written to the database.
+2026-12-05 21:26:58.224 +06:00 [DBG] Compiling query expression: 
+'DbSet<Account>()
+    .Select(a => a.Code)'
+2026-12-05 21:26:58.244 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:26:58.246 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.246 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.249 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Code"
+FROM "Accounts" AS a
+WHERE NOT (a."IsDeleted")
+2026-12-05 21:26:58.249 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.249 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:58.309 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.309 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.309 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.310 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.310 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.310 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.310 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.311 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.311 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.311 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Account' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.311 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:58.345 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:26:58.348 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.348 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.348 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.348 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.349 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.349 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.349 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.349 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.349 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.349 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.349 +06:00 [DBG] SaveChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:58.349 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:58.349 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.350 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.350 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.350 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.351 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.352 +06:00 [DBG] The unchanged property 'Account.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:58.353 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:26:58.358 +06:00 [DBG] Executing 20 update commands as a batch.
+2026-12-05 21:26:58.359 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.359 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.359 +06:00 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2026-12-05 21:26:58.359 +06:00 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2026-12-05 21:26:58.372 +06:00 [INF] Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = DateTime), @p5='?', @p6='?' (DbType = Boolean), @p7='?' (DbType = Boolean), @p8='?' (DbType = Boolean), @p9='?', @p10='?' (DbType = Int32), @p11='?' (DbType = DateTime), @p12='?', @p13='?' (DbType = Guid), @p14='?', @p15='?' (DbType = DateTime), @p16='?', @p17='?' (DbType = DateTime), @p18='?', @p19='?' (DbType = Boolean), @p20='?' (DbType = Boolean), @p21='?' (DbType = Boolean), @p22='?', @p23='?' (DbType = Int32), @p24='?' (DbType = DateTime), @p25='?', @p26='?' (DbType = Guid), @p27='?', @p28='?' (DbType = DateTime), @p29='?', @p30='?' (DbType = DateTime), @p31='?', @p32='?' (DbType = Boolean), @p33='?' (DbType = Boolean), @p34='?' (DbType = Boolean), @p35='?', @p36='?' (DbType = Int32), @p37='?' (DbType = DateTime), @p38='?', @p39='?' (DbType = Guid), @p40='?', @p41='?' (DbType = DateTime), @p42='?', @p43='?' (DbType = DateTime), @p44='?', @p45='?' (DbType = Boolean), @p46='?' (DbType = Boolean), @p47='?' (DbType = Boolean), @p48='?', @p49='?' (DbType = Int32), @p50='?' (DbType = DateTime), @p51='?', @p52='?' (DbType = Guid), @p53='?', @p54='?' (DbType = DateTime), @p55='?', @p56='?' (DbType = DateTime), @p57='?', @p58='?' (DbType = Boolean), @p59='?' (DbType = Boolean), @p60='?' (DbType = Boolean), @p61='?', @p62='?' (DbType = Int32), @p63='?' (DbType = DateTime), @p64='?', @p65='?' (DbType = Guid), @p66='?', @p67='?' (DbType = DateTime), @p68='?', @p69='?' (DbType = DateTime), @p70='?', @p71='?' (DbType = Boolean), @p72='?' (DbType = Boolean), @p73='?' (DbType = Boolean), @p74='?', @p75='?' (DbType = Int32), @p76='?' (DbType = DateTime), @p77='?', @p78='?' (DbType = Guid), @p79='?', @p80='?' (DbType = DateTime), @p81='?', @p82='?' (DbType = DateTime), @p83='?', @p84='?' (DbType = Boolean), @p85='?' (DbType = Boolean), @p86='?' (DbType = Boolean), @p87='?', @p88='?' (DbType = Int32), @p89='?' (DbType = DateTime), @p90='?', @p91='?' (DbType = Guid), @p92='?', @p93='?' (DbType = DateTime), @p94='?', @p95='?' (DbType = DateTime), @p96='?', @p97='?' (DbType = Boolean), @p98='?' (DbType = Boolean), @p99='?' (DbType = Boolean), @p100='?', @p101='?' (DbType = Int32), @p102='?' (DbType = DateTime), @p103='?', @p104='?' (DbType = Guid), @p105='?', @p106='?' (DbType = DateTime), @p107='?', @p108='?' (DbType = DateTime), @p109='?', @p110='?' (DbType = Boolean), @p111='?' (DbType = Boolean), @p112='?' (DbType = Boolean), @p113='?', @p114='?' (DbType = Int32), @p115='?' (DbType = DateTime), @p116='?', @p117='?' (DbType = Guid), @p118='?', @p119='?' (DbType = DateTime), @p120='?', @p121='?' (DbType = DateTime), @p122='?', @p123='?' (DbType = Boolean), @p124='?' (DbType = Boolean), @p125='?' (DbType = Boolean), @p126='?', @p127='?' (DbType = Int32), @p128='?' (DbType = DateTime), @p129='?', @p130='?' (DbType = Guid), @p131='?', @p132='?', @p133='?', @p134='?', @p135='?' (DbType = DateTime), @p136='?', @p137='?', @p138='?' (DbType = Guid), @p139='?', @p140='?', @p141='?', @p142='?', @p143='?' (DbType = DateTime), @p144='?', @p145='?', @p146='?' (DbType = Guid), @p147='?', @p148='?', @p149='?', @p150='?', @p151='?' (DbType = DateTime), @p152='?', @p153='?', @p154='?' (DbType = Guid), @p155='?', @p156='?', @p157='?', @p158='?', @p159='?' (DbType = DateTime), @p160='?', @p161='?', @p162='?' (DbType = Guid), @p163='?', @p164='?', @p165='?', @p166='?', @p167='?' (DbType = DateTime), @p168='?', @p169='?', @p170='?' (DbType = Guid), @p171='?', @p172='?', @p173='?', @p174='?', @p175='?' (DbType = DateTime), @p176='?', @p177='?', @p178='?' (DbType = Guid), @p179='?', @p180='?', @p181='?', @p182='?', @p183='?' (DbType = DateTime), @p184='?', @p185='?', @p186='?' (DbType = Guid), @p187='?', @p188='?', @p189='?', @p190='?', @p191='?' (DbType = DateTime), @p192='?', @p193='?', @p194='?' (DbType = Guid), @p195='?', @p196='?', @p197='?', @p198='?', @p199='?' (DbType = DateTime), @p200='?', @p201='?', @p202='?' (DbType = Guid), @p203='?', @p204='?', @p205='?', @p206='?', @p207='?' (DbType = DateTime), @p208='?', @p209='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49, @p50, @p51);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63, @p64);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p65, @p66, @p67, @p68, @p69, @p70, @p71, @p72, @p73, @p74, @p75, @p76, @p77);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p78, @p79, @p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87, @p88, @p89, @p90);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, @p100, @p101, @p102, @p103);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p104, @p105, @p106, @p107, @p108, @p109, @p110, @p111, @p112, @p113, @p114, @p115, @p116);
+INSERT INTO "Accounts" ("Id", "Code", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Description", "IsActive", "IsDeleted", "IsSystemAccount", "Name", "Type", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p117, @p118, @p119, @p120, @p121, @p122, @p123, @p124, @p125, @p126, @p127, @p128, @p129);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p130, @p131, @p132, @p133, @p134, @p135, @p136, @p137);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p138, @p139, @p140, @p141, @p142, @p143, @p144, @p145);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p146, @p147, @p148, @p149, @p150, @p151, @p152, @p153);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p154, @p155, @p156, @p157, @p158, @p159, @p160, @p161);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p162, @p163, @p164, @p165, @p166, @p167, @p168, @p169);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p170, @p171, @p172, @p173, @p174, @p175, @p176, @p177);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p178, @p179, @p180, @p181, @p182, @p183, @p184, @p185);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p186, @p187, @p188, @p189, @p190, @p191, @p192, @p193);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p194, @p195, @p196, @p197, @p198, @p199, @p200, @p201);
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p202, @p203, @p204, @p205, @p206, @p207, @p208, @p209);
+2026-12-05 21:26:58.373 +06:00 [DBG] Committing transaction.
+2026-12-05 21:26:58.379 +06:00 [DBG] Committed transaction.
+2026-12-05 21:26:58.380 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.380 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:58.380 +06:00 [DBG] Disposing transaction.
+2026-12-05 21:26:58.381 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.381 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.381 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.381 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.381 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.381 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'Account' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.382 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.383 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.383 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.383 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.383 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:58.383 +06:00 [DBG] SaveChanges completed for 'ErpDbContext' with 20 entities written to the database.
+2026-12-05 21:26:58.395 +06:00 [DBG] Compiling query expression: 
+'DbSet<User>()
+    .Any(u => u.Email == @adminEmail)'
+2026-12-05 21:26:58.437 +06:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail))) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail)), 
+            False, 
+            Parameter
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+            True, 
+            null, 
+            default(IPropertyBase), 
+            (dataReader, indexMap) => dataReader.GetBoolean(0)
+        ) }], 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-05 21:26:58.460 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.461 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.463 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[@adminEmail='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted") AND u."Email" = @adminEmail)
+2026-12-05 21:26:58.477 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.477 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:58.479 +06:00 [DBG] Compiling query expression: 
+'DbSet<Role>()
+    .First(r => r.Name == "Admin")'
+2026-12-05 21:26:58.582 +06:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<Role>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<Role>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Role.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Role.CreatedAtUtc (DateTime) Required, 1], [Property: Role.CreatedBy (string), 2], [Property: Role.DeletedAtUtc (DateTime?), 3], [Property: Role.Description (string) MaxLength(256), 4], [Property: Role.IsDeleted (bool) Required, 5], [Property: Role.Name (string) Required Index MaxLength(64), 6], [Property: Role.UpdatedAtUtc (DateTime?), 7], [Property: Role.UpdatedBy (string), 8] }
+            SELECT TOP(1) r.Id, r.CreatedAtUtc, r.CreatedBy, r.DeletedAtUtc, r.Description, r.IsDeleted, r.Name, r.UpdatedAtUtc, r.UpdatedBy
+            FROM Roles AS r
+            WHERE (r.IsDeleted == FALSE) && (r.Name == 'Admin')) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Role.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Role.CreatedAtUtc (DateTime) Required, 1], [Property: Role.CreatedBy (string), 2], [Property: Role.DeletedAtUtc (DateTime?), 3], [Property: Role.Description (string) MaxLength(256), 4], [Property: Role.IsDeleted (bool) Required, 5], [Property: Role.Name (string) Required Index MaxLength(64), 6], [Property: Role.UpdatedAtUtc (DateTime?), 7], [Property: Role.UpdatedBy (string), 8] }
+            SELECT TOP(1) r.Id, r.CreatedAtUtc, r.CreatedBy, r.DeletedAtUtc, r.Description, r.IsDeleted, r.Name, r.UpdatedAtUtc, r.UpdatedBy
+            FROM Roles AS r
+            WHERE (r.IsDeleted == FALSE) && (r.Name == 'Admin'), 
+            False, 
+            Parameter
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<DateTime>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+        { 
+            new ReaderColumn<Guid>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("Id"), 
+                (dataReader, indexMap) => dataReader.GetGuid(0)
+            ), 
+            new ReaderColumn<DateTime>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("CreatedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(1)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("CreatedBy"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(2)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("DeletedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(3)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("Description"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(4)
+            ), 
+            new ReaderColumn<bool>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("IsDeleted"), 
+                (dataReader, indexMap) => dataReader.GetBoolean(5)
+            ), 
+            new ReaderColumn<object>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("Name"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(6)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("UpdatedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(7)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("UpdatedBy"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(8)
+            ) 
+        }], 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            Role entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                Role instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(Role);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Role.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (Role)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: Role | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: Role | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role")]: 
+                            {
+                                return 
+                                {
+                                    Role instance;
+                                    instance = new Role();
+                                    instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                    instance.<CreatedAtUtc>k__BackingField = dataReader.GetDateTime(1);
+                                    instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                    instance.<DeletedAtUtc>k__BackingField = dataReader.IsDBNull(3) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(3);
+                                    instance.<Description>k__BackingField = dataReader.IsDBNull(4) ? default(string) : (string)dataReader.GetFieldValue<object>(4);
+                                    instance.<IsDeleted>k__BackingField = dataReader.GetBoolean(5);
+                                    instance.<Name>k__BackingField = (string)dataReader.GetFieldValue<object>(6);
+                                    instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(7);
+                                    instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(8) ? default(string) : (string)dataReader.GetFieldValue<object>(8);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Role | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Role)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            return entity;
+        }, 
+        contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-05 21:26:58.591 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.591 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.593 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CreatedAtUtc", r."CreatedBy", r."DeletedAtUtc", r."Description", r."IsDeleted", r."Name", r."UpdatedAtUtc", r."UpdatedBy"
+FROM "Roles" AS r
+WHERE NOT (r."IsDeleted") AND r."Name" = 'Admin'
+LIMIT 1
+2026-12-05 21:26:58.609 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:58.610 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:59.329 +06:00 [DBG] Context 'ErpDbContext' started tracking 'User' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:59.404 +06:00 [DBG] Context 'ErpDbContext' started tracking 'UserRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:59.405 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:59.426 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:26:59.427 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:59.428 +06:00 [DBG] SaveChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:59.428 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:26:59.428 +06:00 [DBG] The unchanged property 'User.CreatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:59.429 +06:00 [DBG] The unchanged property 'User.CreatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:26:59.429 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:26:59.445 +06:00 [DBG] Executing 3 update commands as a batch.
+2026-12-05 21:26:59.446 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:59.446 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:59.446 +06:00 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2026-12-05 21:26:59.446 +06:00 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2026-12-05 21:26:59.452 +06:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?', @p3='?', @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?', @p8='?' (DbType = Guid), @p9='?' (DbType = DateTime), @p10='?', @p11='?' (DbType = DateTime), @p12='?', @p13='?', @p14='?' (DbType = Boolean), @p15='?' (DbType = Boolean), @p16='?', @p17='?' (DbType = DateTime), @p18='?', @p19='?' (DbType = DateTime), @p20='?', @p21='?' (DbType = Guid), @p22='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+INSERT INTO "Users" ("Id", "CreatedAtUtc", "CreatedBy", "DeletedAtUtc", "Email", "FullName", "IsActive", "IsDeleted", "PasswordHash", "RefreshTokenExpiresAtUtc", "RefreshTokenHash", "UpdatedAtUtc", "UpdatedBy")
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20);
+INSERT INTO "UserRoles" ("RoleId", "UserId")
+VALUES (@p21, @p22);
+2026-12-05 21:26:59.452 +06:00 [DBG] Committing transaction.
+2026-12-05 21:26:59.458 +06:00 [DBG] Committed transaction.
+2026-12-05 21:26:59.459 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:59.459 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:26:59.459 +06:00 [DBG] Disposing transaction.
+2026-12-05 21:26:59.459 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:59.459 +06:00 [DBG] An entity of type 'UserRole' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:59.459 +06:00 [DBG] An entity of type 'User' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:26:59.459 +06:00 [DBG] SaveChanges completed for 'ErpDbContext' with 3 entities written to the database.
+2026-12-05 21:26:59.460 +06:00 [INF] Seeded initial ERP Admin account: admin@erp.local
+2026-12-05 21:26:59.463 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:26:59.467 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:26:59.469 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (1ms).
+2026-12-05 21:26:59.711 +06:00 [DBG] Hosting starting
+2026-12-05 21:26:59.724 +06:00 [INF] User profile is available. Using '/home/md-saidul-bashar/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-12-05 21:26:59.892 +06:00 [INF] Now listening on: http://localhost:5099
+2026-12-05 21:26:59.893 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 21:26:59.893 +06:00 [INF] Hosting environment: Development
+2026-12-05 21:26:59.893 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/dotNetWebApi
+2026-12-05 21:26:59.893 +06:00 [DBG] Hosting started
+2026-12-05 21:27:00.655 +06:00 [INF] Request starting HTTP/1.1 GET http://localhost:5099/health/ready - null null
+2026-12-05 21:27:00.847 +06:00 [INF] Executing endpoint 'Health checks'
+2026-12-05 21:27:00.852 +06:00 [DBG] Running health checks
+2026-12-05 21:27:00.862 +06:00 [DBG] Running health check database
+2026-12-05 21:27:00.922 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:27:00.931 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:27:00.931 +06:00 [DBG] Created DbConnection. (0ms).
+2026-12-05 21:27:00.931 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:00.931 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:00.933 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-12-05 21:27:00.934 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:00.934 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:00.947 +06:00 [DBG] Health check database with status "Healthy" completed after 78.4318ms with message 'null'
+2026-12-05 21:27:00.952 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:27:00.956 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:00.958 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (1ms).
+2026-12-05 21:27:00.974 +06:00 [DBG] Health check processing with combined status "Healthy" completed after 115.9291ms
+2026-12-05 21:27:01.069 +06:00 [INF] Executed endpoint 'Health checks'
+2026-12-05 21:27:01.077 +06:00 [INF] HTTP GET /health/ready responded 200 in 318.5274 ms
+2026-12-05 21:27:01.083 +06:00 [INF] Request finished HTTP/1.1 GET http://localhost:5099/health/ready - 200 null application/json 430.9648ms
+2026-12-05 21:27:01.103 +06:00 [INF] Request starting HTTP/1.1 POST http://localhost:5099/api/v1/auth/login - application/json 53
+2026-12-05 21:27:01.130 +06:00 [INF] Executing endpoint 'dotNetWebApi.Controllers.AuthController.Login (dotNetWebApi)'
+2026-12-05 21:27:01.185 +06:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Erp.Application.Modules.Identity.AuthResponse]] Login(Erp.Application.Modules.Identity.LoginRequest, System.Threading.CancellationToken) on controller dotNetWebApi.Controllers.AuthController (dotNetWebApi).
+2026-12-05 21:27:01.471 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:27:01.484 +06:00 [DBG] Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.UserRoles)
+    .ThenInclude(ur => ur.Role)
+    .FirstOrDefault(u => u.Email == @normalizedEmail)'
+2026-12-05 21:27:01.520 +06:00 [DBG] Including navigation: 'User.UserRoles'.
+2026-12-05 21:27:01.522 +06:00 [DBG] Including navigation: 'UserRole.Role'.
+2026-12-05 21:27:01.746 +06:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.CreatedAtUtc (DateTime) Required, 1], [Property: User.CreatedBy (string), 2], [Property: User.DeletedAtUtc (DateTime?), 3], [Property: User.Email (string) Required Index MaxLength(256), 4], [Property: User.FullName (string) Required MaxLength(200), 5], [Property: User.IsActive (bool) Required, 6], [Property: User.IsDeleted (bool) Required, 7], [Property: User.PasswordHash (string) Required MaxLength(256), 8], [Property: User.RefreshTokenExpiresAtUtc (DateTime?), 9], [Property: User.RefreshTokenHash (string) MaxLength(256), 10], [Property: User.UpdatedAtUtc (DateTime?), 11], [Property: User.UpdatedBy (string), 12] }
+                1 -> 0
+                2 -> Dictionary<IPropertyBase, int> { [Property: UserRole.UserId (Guid) Required PK FK AfterSave:Throw, 13], [Property: UserRole.RoleId (Guid) Required PK FK Index AfterSave:Throw, 14] }
+                3 -> Dictionary<IPropertyBase, int> { [Property: Role.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 15], [Property: Role.CreatedAtUtc (DateTime) Required, 16], [Property: Role.CreatedBy (string), 17], [Property: Role.DeletedAtUtc (DateTime?), 18], [Property: Role.Description (string) MaxLength(256), 19], [Property: Role.IsDeleted (bool) Required, 20], [Property: Role.Name (string) Required Index MaxLength(64), 21], [Property: Role.UpdatedAtUtc (DateTime?), 22], [Property: Role.UpdatedBy (string), 23] }
+                4 -> 13
+                5 -> 14
+                6 -> 24
+                7 -> 15
+            SELECT u3.Id, u3.CreatedAtUtc, u3.CreatedBy, u3.DeletedAtUtc, u3.Email, u3.FullName, u3.IsActive, u3.IsDeleted, u3.PasswordHash, u3.RefreshTokenExpiresAtUtc, u3.RefreshTokenHash, u3.UpdatedAtUtc, u3.UpdatedBy, s.UserId, s.RoleId, s.Id, s.CreatedAtUtc, s.CreatedBy, s.DeletedAtUtc, s.Description, s.IsDeleted, s.Name, s.UpdatedAtUtc, s.UpdatedBy, s.Id0
+            FROM 
+            (
+                SELECT TOP(1) u.Id, u.CreatedAtUtc, u.CreatedBy, u.DeletedAtUtc, u.Email, u.FullName, u.IsActive, u.IsDeleted, u.PasswordHash, u.RefreshTokenExpiresAtUtc, u.RefreshTokenHash, u.UpdatedAtUtc, u.UpdatedBy
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @normalizedEmail)
+            ) AS u3
+            LEFT JOIN 
+            (
+                SELECT u0.UserId, u0.RoleId, r0.Id, r0.CreatedAtUtc, r0.CreatedBy, r0.DeletedAtUtc, r0.Description, r0.IsDeleted, r0.Name, r0.UpdatedAtUtc, r0.UpdatedBy, u2.Id AS Id0
+                FROM UserRoles AS u0
+                INNER JOIN 
+                (
+                    SELECT u1.Id, u1.IsDeleted
+                    FROM Users AS u1
+                    WHERE u1.IsDeleted == FALSE
+                ) AS u2 ON u0.UserId == u2.Id
+                INNER JOIN 
+                (
+                    SELECT r.Id, r.CreatedAtUtc, r.CreatedBy, r.DeletedAtUtc, r.Description, r.IsDeleted, r.Name, r.UpdatedAtUtc, r.UpdatedBy
+                    FROM Roles AS r
+                    WHERE r.IsDeleted == FALSE
+                ) AS r0 ON u0.RoleId == r0.Id
+                WHERE Not(u2.IsDeleted) && Not(r0.IsDeleted)
+            ) AS s ON u3.Id == s.UserId
+            ORDER BY u3.Id ASC, s.UserId ASC, s.RoleId ASC, s.Id0 ASC) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.CreatedAtUtc (DateTime) Required, 1], [Property: User.CreatedBy (string), 2], [Property: User.DeletedAtUtc (DateTime?), 3], [Property: User.Email (string) Required Index MaxLength(256), 4], [Property: User.FullName (string) Required MaxLength(200), 5], [Property: User.IsActive (bool) Required, 6], [Property: User.IsDeleted (bool) Required, 7], [Property: User.PasswordHash (string) Required MaxLength(256), 8], [Property: User.RefreshTokenExpiresAtUtc (DateTime?), 9], [Property: User.RefreshTokenHash (string) MaxLength(256), 10], [Property: User.UpdatedAtUtc (DateTime?), 11], [Property: User.UpdatedBy (string), 12] }
+                1 -> 0
+                2 -> Dictionary<IPropertyBase, int> { [Property: UserRole.UserId (Guid) Required PK FK AfterSave:Throw, 13], [Property: UserRole.RoleId (Guid) Required PK FK Index AfterSave:Throw, 14] }
+                3 -> Dictionary<IPropertyBase, int> { [Property: Role.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 15], [Property: Role.CreatedAtUtc (DateTime) Required, 16], [Property: Role.CreatedBy (string), 17], [Property: Role.DeletedAtUtc (DateTime?), 18], [Property: Role.Description (string) MaxLength(256), 19], [Property: Role.IsDeleted (bool) Required, 20], [Property: Role.Name (string) Required Index MaxLength(64), 21], [Property: Role.UpdatedAtUtc (DateTime?), 22], [Property: Role.UpdatedBy (string), 23] }
+                4 -> 13
+                5 -> 14
+                6 -> 24
+                7 -> 15
+            SELECT u3.Id, u3.CreatedAtUtc, u3.CreatedBy, u3.DeletedAtUtc, u3.Email, u3.FullName, u3.IsActive, u3.IsDeleted, u3.PasswordHash, u3.RefreshTokenExpiresAtUtc, u3.RefreshTokenHash, u3.UpdatedAtUtc, u3.UpdatedBy, s.UserId, s.RoleId, s.Id, s.CreatedAtUtc, s.CreatedBy, s.DeletedAtUtc, s.Description, s.IsDeleted, s.Name, s.UpdatedAtUtc, s.UpdatedBy, s.Id0
+            FROM 
+            (
+                SELECT TOP(1) u.Id, u.CreatedAtUtc, u.CreatedBy, u.DeletedAtUtc, u.Email, u.FullName, u.IsActive, u.IsDeleted, u.PasswordHash, u.RefreshTokenExpiresAtUtc, u.RefreshTokenHash, u.UpdatedAtUtc, u.UpdatedBy
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @normalizedEmail)
+            ) AS u3
+            LEFT JOIN 
+            (
+                SELECT u0.UserId, u0.RoleId, r0.Id, r0.CreatedAtUtc, r0.CreatedBy, r0.DeletedAtUtc, r0.Description, r0.IsDeleted, r0.Name, r0.UpdatedAtUtc, r0.UpdatedBy, u2.Id AS Id0
+                FROM UserRoles AS u0
+                INNER JOIN 
+                (
+                    SELECT u1.Id, u1.IsDeleted
+                    FROM Users AS u1
+                    WHERE u1.IsDeleted == FALSE
+                ) AS u2 ON u0.UserId == u2.Id
+                INNER JOIN 
+                (
+                    SELECT r.Id, r.CreatedAtUtc, r.CreatedBy, r.DeletedAtUtc, r.Description, r.IsDeleted, r.Name, r.UpdatedAtUtc, r.UpdatedBy
+                    FROM Roles AS r
+                    WHERE r.IsDeleted == FALSE
+                ) AS r0 ON u0.RoleId == r0.Id
+                WHERE Not(u2.IsDeleted) && Not(r0.IsDeleted)
+            ) AS s ON u3.Id == s.UserId
+            ORDER BY u3.Id ASC, s.UserId ASC, s.RoleId ASC, s.Id0 ASC, 
+            False, 
+            Parameter
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<DateTime>, ReaderColumn<object>, ReaderColumn<Guid> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+        { 
+            new ReaderColumn<Guid>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("Id"), 
+                (dataReader, indexMap) => dataReader.GetGuid(0)
+            ), 
+            new ReaderColumn<DateTime>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("CreatedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(1)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("CreatedBy"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(2)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("DeletedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(3)
+            ), 
+            new ReaderColumn<object>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("Email"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(4)
+            ), 
+            new ReaderColumn<object>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("FullName"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(5)
+            ), 
+            new ReaderColumn<bool>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("IsActive"), 
+                (dataReader, indexMap) => dataReader.GetBoolean(6)
+            ), 
+            new ReaderColumn<bool>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("IsDeleted"), 
+                (dataReader, indexMap) => dataReader.GetBoolean(7)
+            ), 
+            new ReaderColumn<object>(
+                False, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("PasswordHash"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(8)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("RefreshTokenExpiresAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(9)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("RefreshTokenHash"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(10)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("UpdatedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(11)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindProperty("UpdatedBy"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(12)
+            ), 
+            new ReaderColumn<Guid>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole").FindProperty("UserId"), 
+                (dataReader, indexMap) => dataReader.GetGuid(13)
+            ), 
+            new ReaderColumn<Guid>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole").FindProperty("RoleId"), 
+                (dataReader, indexMap) => dataReader.GetGuid(14)
+            ), 
+            new ReaderColumn<Guid>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("Id"), 
+                (dataReader, indexMap) => dataReader.GetGuid(15)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("CreatedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(16)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("CreatedBy"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(17)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("DeletedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(18)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("Description"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(19)
+            ), 
+            new ReaderColumn<bool>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("IsDeleted"), 
+                (dataReader, indexMap) => dataReader.GetBoolean(20)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("Name"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(21)
+            ), 
+            new ReaderColumn<DateTime>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("UpdatedAtUtc"), 
+                (dataReader, indexMap) => dataReader.GetDateTime(22)
+            ), 
+            new ReaderColumn<object>(
+                True, 
+                null, 
+                namelessParameter{0}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindProperty("UpdatedBy"), 
+                (dataReader, indexMap) => (object)dataReader.GetString(23)
+            ), 
+            new ReaderColumn<Guid>(
+                True, 
+                null, 
+                default(IPropertyBase), 
+                (dataReader, indexMap) => dataReader.GetGuid(24)
+            ) 
+        }], 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            resultContext.Values == null ? 
+            {
+                User entity;
+                entity = 
+                {
+                    MaterializationContext materializationContext1;
+                    IEntityType entityType1;
+                    User instance1;
+                    InternalEntityEntry entry1;
+                    bool hasNullKey1;
+                    materializationContext1 = new MaterializationContext(
+                        [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                        queryContext.Context
+                    );
+                    instance1 = default(User);
+                    entry1 = queryContext.TryGetEntry(
+                        key: [LIFTABLE Constant: Key: User.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindPrimaryKey()], 
+                        keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                        throwOnNullKey: True, 
+                        hasNullKey: hasNullKey1);
+                    !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                    {
+                        entityType1 = entry1.EntityType;
+                        return instance1 = (User)entry1.Entity;
+                    } : 
+                    {
+                        ISnapshot shadowSnapshot1;
+                        shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                        entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User")];
+                        instance1 = switch (entityType1)
+                        {
+                            case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User")]: 
+                                {
+                                    return 
+                                    {
+                                        User instance;
+                                        instance = new User();
+                                        instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                        instance.<CreatedAtUtc>k__BackingField = dataReader.GetDateTime(1);
+                                        instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                        instance.<DeletedAtUtc>k__BackingField = dataReader.IsDBNull(3) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(3);
+                                        instance.<Email>k__BackingField = (string)dataReader.GetFieldValue<object>(4);
+                                        instance.<FullName>k__BackingField = (string)dataReader.GetFieldValue<object>(5);
+                                        instance.<IsActive>k__BackingField = dataReader.GetBoolean(6);
+                                        instance.<IsDeleted>k__BackingField = dataReader.GetBoolean(7);
+                                        instance.<PasswordHash>k__BackingField = (string)dataReader.GetFieldValue<object>(8);
+                                        instance.<RefreshTokenExpiresAtUtc>k__BackingField = dataReader.IsDBNull(9) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(9);
+                                        instance.<RefreshTokenHash>k__BackingField = dataReader.IsDBNull(10) ? default(string) : (string)dataReader.GetFieldValue<object>(10);
+                                        instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(11) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(11);
+                                        instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(12) ? default(string) : (string)dataReader.GetFieldValue<object>(12);
+                                        (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                            context: materializationContext1.Context, 
+                                            entity: instance, 
+                                            queryTrackingBehavior: TrackAll, 
+                                            structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User")]) : default(void);
+                                        return instance;
+                                    }}
+                            default: 
+                                default(User)
+                        }
+                        ;
+                        entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                            entityType: entityType1, 
+                            entity: instance1, 
+                            snapshot: shadowSnapshot1);
+                        return instance1;
+                    } : default(void);
+                    return instance1;
+                };
+                resultContext.Values = new object[]{ entity };
+                ShaperProcessingExpressionVisitor.InitializeIncludeCollection<User, User>(
+                    collectionId: 0, 
+                    queryContext: queryContext, 
+                    dbDataReader: dataReader, 
+                    resultCoordinator: resultCoordinator, 
+                    entity: (User)(resultContext.Values[0]), 
+                    parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                    outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                    navigation: [LIFTABLE Constant: Navigation: User.UserRoles (ICollection<UserRole>) Collection ToDependent UserRole Inverse: User | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindNavigation("UserRoles")], 
+                    clrCollectionAccessor: [LIFTABLE Constant: ClrCollectionAccessor<User, ICollection<UserRole>, UserRole> | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindNavigation("UserRoles").GetCollectionAccessor()], 
+                    trackingQuery: True, 
+                    setLoaded: True);
+            } : default(void);
+            ShaperProcessingExpressionVisitor.PopulateIncludeCollection<User, UserRole>(
+                collectionId: 0, 
+                queryContext: queryContext, 
+                dbDataReader: dataReader, 
+                resultCoordinator: resultCoordinator, 
+                parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                selfIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]
+                { 
+                    (object)dataReader.IsDBNull(13) ? default(Guid?) : (Guid?)dataReader.GetGuid(13), 
+                    (object)dataReader.IsDBNull(14) ? default(Guid?) : (Guid?)dataReader.GetGuid(14), 
+                    (object)dataReader.IsDBNull(24) ? default(Guid?) : (Guid?)dataReader.GetGuid(24), 
+                    (object)dataReader.IsDBNull(15) ? default(Guid?) : (Guid?)dataReader.GetGuid(15) 
+                }], 
+                parentIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                outerIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                selfIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool>, Func<object, object, bool>, Func<object, object, bool>, Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]
+                { 
+                    (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right, 
+                    (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right, 
+                    (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right, 
+                    (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right 
+                }], 
+                innerShaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                {
+                    UserRole entity;
+                    Role entity;
+                    entity = 
+                    {
+                        MaterializationContext materializationContext2;
+                        IEntityType entityType2;
+                        UserRole instance2;
+                        InternalEntityEntry entry2;
+                        bool hasNullKey2;
+                        materializationContext2 = new MaterializationContext(
+                            [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                            queryContext.Context
+                        );
+                        instance2 = default(UserRole);
+                        entry2 = queryContext.TryGetEntry(
+                            key: [LIFTABLE Constant: Key: UserRole.UserId, UserRole.RoleId PK | Resolver: c => c.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole").FindPrimaryKey()], 
+                            keyValues: new object[]
+                            { 
+                                dataReader.IsDBNull(13) ? default(object) : (object)dataReader.GetGuid(13), 
+                                dataReader.IsDBNull(14) ? default(object) : (object)dataReader.GetGuid(14) 
+                            }, 
+                            throwOnNullKey: False, 
+                            hasNullKey: hasNullKey2);
+                        !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                        {
+                            entityType2 = entry2.EntityType;
+                            return instance2 = (UserRole)entry2.Entity;
+                        } : 
+                        {
+                            ISnapshot shadowSnapshot2;
+                            shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                            entityType2 = [LIFTABLE Constant: EntityType: UserRole | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole")];
+                            instance2 = switch (entityType2)
+                            {
+                                case [LIFTABLE Constant: EntityType: UserRole | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole")]: 
+                                    {
+                                        return 
+                                        {
+                                            UserRole instance;
+                                            instance = new UserRole();
+                                            instance.<UserId>k__BackingField = dataReader.IsDBNull(13) ? default(Guid) : dataReader.GetGuid(13);
+                                            instance.<RoleId>k__BackingField = dataReader.IsDBNull(14) ? default(Guid) : dataReader.GetGuid(14);
+                                            (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                context: materializationContext2.Context, 
+                                                entity: instance, 
+                                                queryTrackingBehavior: TrackAll, 
+                                                structuralType: [LIFTABLE Constant: EntityType: UserRole | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole")]) : default(void);
+                                            return instance;
+                                        }}
+                                default: 
+                                    default(UserRole)
+                            }
+                            ;
+                            entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                entityType: entityType2, 
+                                entity: instance2, 
+                                snapshot: shadowSnapshot2);
+                            return instance2;
+                        } : default(void);
+                        return instance2;
+                    };
+                    entity = 
+                    {
+                        MaterializationContext materializationContext3;
+                        IEntityType entityType3;
+                        Role instance3;
+                        InternalEntityEntry entry3;
+                        bool hasNullKey3;
+                        materializationContext3 = new MaterializationContext(
+                            [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                            queryContext.Context
+                        );
+                        instance3 = default(Role);
+                        entry3 = queryContext.TryGetEntry(
+                            key: [LIFTABLE Constant: Key: Role.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindPrimaryKey()], 
+                            keyValues: new object[]{ dataReader.IsDBNull(15) ? default(object) : (object)dataReader.GetGuid(15) }, 
+                            throwOnNullKey: False, 
+                            hasNullKey: hasNullKey3);
+                        !(hasNullKey3) ? entry3 != default(InternalEntityEntry) ? 
+                        {
+                            entityType3 = entry3.EntityType;
+                            return instance3 = (Role)entry3.Entity;
+                        } : 
+                        {
+                            ISnapshot shadowSnapshot3;
+                            shadowSnapshot3 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                            entityType3 = [LIFTABLE Constant: EntityType: Role | Resolver: namelessParameter{9} => namelessParameter{9}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role")];
+                            instance3 = switch (entityType3)
+                            {
+                                case [LIFTABLE Constant: EntityType: Role | Resolver: namelessParameter{10} => namelessParameter{10}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role")]: 
+                                    {
+                                        return 
+                                        {
+                                            Role instance;
+                                            instance = new Role();
+                                            instance.<Id>k__BackingField = dataReader.IsDBNull(15) ? default(Guid) : dataReader.GetGuid(15);
+                                            instance.<CreatedAtUtc>k__BackingField = dataReader.IsDBNull(16) ? default(DateTime) : dataReader.GetDateTime(16);
+                                            instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(17) ? default(string) : (string)dataReader.GetFieldValue<object>(17);
+                                            instance.<DeletedAtUtc>k__BackingField = dataReader.IsDBNull(18) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(18);
+                                            instance.<Description>k__BackingField = dataReader.IsDBNull(19) ? default(string) : (string)dataReader.GetFieldValue<object>(19);
+                                            instance.<IsDeleted>k__BackingField = dataReader.IsDBNull(20) ? default(bool) : dataReader.GetBoolean(20);
+                                            instance.<Name>k__BackingField = dataReader.IsDBNull(21) ? default(string) : (string)dataReader.GetFieldValue<object>(21);
+                                            instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(22) ? default(DateTime?) : (DateTime?)dataReader.GetDateTime(22);
+                                            instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(23) ? default(string) : (string)dataReader.GetFieldValue<object>(23);
+                                            (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                context: materializationContext3.Context, 
+                                                entity: instance, 
+                                                queryTrackingBehavior: TrackAll, 
+                                                structuralType: [LIFTABLE Constant: EntityType: Role | Resolver: namelessParameter{11} => namelessParameter{11}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role")]) : default(void);
+                                            return instance;
+                                        }}
+                                default: 
+                                    default(Role)
+                            }
+                            ;
+                            entry3 = entityType3 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                entityType: entityType3, 
+                                entity: instance3, 
+                                snapshot: shadowSnapshot3);
+                            return instance3;
+                        } : default(void);
+                        return instance3;
+                    };
+                    ShaperProcessingExpressionVisitor.IncludeReference<UserRole, UserRole, Role>(
+                        queryContext: queryContext, 
+                        entity: entity, 
+                        relatedEntity: entity, 
+                        navigation: [LIFTABLE Constant: Navigation: UserRole.Role (Role) Required ToPrincipal Role Inverse: UserRoles | Resolver: namelessParameter{12} => namelessParameter{12}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole").FindNavigation("Role")], 
+                        inverseNavigation: [LIFTABLE Constant: Navigation: Role.UserRoles (ICollection<UserRole>) Collection ToDependent UserRole Inverse: Role | Resolver: namelessParameter{13} => namelessParameter{13}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindNavigation("UserRoles")], 
+                        fixup: (namelessParameter{14}, namelessParameter{15}) => 
+                        {
+                            namelessParameter{14}.<Role>k__BackingField = namelessParameter{15};
+                            return [LIFTABLE Constant: ClrCollectionAccessor<Role, ICollection<UserRole>, UserRole> | Resolver: namelessParameter{16} => namelessParameter{16}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.Role").FindNavigation("UserRoles").GetCollectionAccessor()].Add(
+                                entity: namelessParameter{15}, 
+                                value: namelessParameter{14}, 
+                                forMaterialization: True);
+                        }, 
+                        trackingQuery: True);
+                    return entity;
+                }, 
+                inverseNavigation: [LIFTABLE Constant: Navigation: UserRole.User (User) Required ToPrincipal User Inverse: UserRoles | Resolver: namelessParameter{17} => namelessParameter{17}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.UserRole").FindNavigation("User")], 
+                fixup: (namelessParameter{18}, namelessParameter{19}) => 
+                {
+                    [LIFTABLE Constant: ClrCollectionAccessor<User, ICollection<UserRole>, UserRole> | Resolver: namelessParameter{20} => namelessParameter{20}.Dependencies.Model.FindEntityType("Erp.Domain.Entities.Identity.User").FindNavigation("UserRoles").GetCollectionAccessor()].Add(
+                        entity: namelessParameter{18}, 
+                        value: namelessParameter{19}, 
+                        forMaterialization: True);
+                    return namelessParameter{19}.<User>k__BackingField = namelessParameter{18};
+                }, 
+                trackingQuery: True);
+            return IsTrue(resultCoordinator.ResultReady)
+             ? (User)(resultContext.Values[0]) : default(User);
+        }, 
+        contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-05 21:27:01.786 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:27:01.786 +06:00 [DBG] Created DbConnection. (0ms).
+2026-12-05 21:27:01.786 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:01.787 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:01.792 +06:00 [INF] Executed DbCommand (5ms) [Parameters=[@normalizedEmail='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u3."Id", u3."CreatedAtUtc", u3."CreatedBy", u3."DeletedAtUtc", u3."Email", u3."FullName", u3."IsActive", u3."IsDeleted", u3."PasswordHash", u3."RefreshTokenExpiresAtUtc", u3."RefreshTokenHash", u3."UpdatedAtUtc", u3."UpdatedBy", s."UserId", s."RoleId", s."Id", s."CreatedAtUtc", s."CreatedBy", s."DeletedAtUtc", s."Description", s."IsDeleted", s."Name", s."UpdatedAtUtc", s."UpdatedBy", s."Id0"
+FROM (
+    SELECT u."Id", u."CreatedAtUtc", u."CreatedBy", u."DeletedAtUtc", u."Email", u."FullName", u."IsActive", u."IsDeleted", u."PasswordHash", u."RefreshTokenExpiresAtUtc", u."RefreshTokenHash", u."UpdatedAtUtc", u."UpdatedBy"
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted") AND u."Email" = @normalizedEmail
+    LIMIT 1
+) AS u3
+LEFT JOIN (
+    SELECT u0."UserId", u0."RoleId", r0."Id", r0."CreatedAtUtc", r0."CreatedBy", r0."DeletedAtUtc", r0."Description", r0."IsDeleted", r0."Name", r0."UpdatedAtUtc", r0."UpdatedBy", u2."Id" AS "Id0"
+    FROM "UserRoles" AS u0
+    INNER JOIN (
+        SELECT u1."Id", u1."IsDeleted"
+        FROM "Users" AS u1
+        WHERE NOT (u1."IsDeleted")
+    ) AS u2 ON u0."UserId" = u2."Id"
+    INNER JOIN (
+        SELECT r."Id", r."CreatedAtUtc", r."CreatedBy", r."DeletedAtUtc", r."Description", r."IsDeleted", r."Name", r."UpdatedAtUtc", r."UpdatedBy"
+        FROM "Roles" AS r
+        WHERE NOT (r."IsDeleted")
+    ) AS r0 ON u0."RoleId" = r0."Id"
+    WHERE NOT (u2."IsDeleted") AND NOT (r0."IsDeleted")
+) AS s ON u3."Id" = s."UserId"
+ORDER BY u3."Id", s."UserId", s."RoleId", s."Id0"
+2026-12-05 21:27:01.798 +06:00 [DBG] Context 'ErpDbContext' started tracking 'User' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:01.820 +06:00 [DBG] Context 'ErpDbContext' started tracking 'UserRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:01.827 +06:00 [DBG] The navigation 'UserRole.Role' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:01.830 +06:00 [DBG] Context 'ErpDbContext' started tracking 'Role' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:01.833 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:01.834 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:02.674 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:27:02.675 +06:00 [DBG] The unchanged property 'User.RefreshTokenExpiresAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:27:02.675 +06:00 [DBG] An entity of type 'User' tracked by 'ErpDbContext' changed state from '"Unchanged"' to '"Modified"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:02.675 +06:00 [DBG] The unchanged property 'User.RefreshTokenHash' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:27:02.675 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:27:02.676 +06:00 [DBG] Context 'ErpDbContext' started tracking 'AuditLog' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:02.676 +06:00 [DBG] SaveChanges starting for 'ErpDbContext'.
+2026-12-05 21:27:02.677 +06:00 [DBG] DetectChanges starting for 'ErpDbContext'.
+2026-12-05 21:27:02.677 +06:00 [DBG] The unchanged property 'User.UpdatedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:27:02.677 +06:00 [DBG] The unchanged property 'User.UpdatedBy' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-05 21:27:02.677 +06:00 [DBG] DetectChanges completed for 'ErpDbContext'.
+2026-12-05 21:27:02.686 +06:00 [DBG] Executing 2 update commands as a batch.
+2026-12-05 21:27:02.686 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:02.686 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:02.686 +06:00 [DBG] Beginning transaction with isolation level 'Unspecified'.
+2026-12-05 21:27:02.687 +06:00 [DBG] Began transaction with isolation level 'ReadCommitted'.
+2026-12-05 21:27:02.689 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?', @p3='?', @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?', @p12='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = DateTime), @p11='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "ChangesJson", "EntityId", "EntityName", "TimestampUtc", "UserEmail", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+UPDATE "Users" SET "RefreshTokenExpiresAtUtc" = @p8, "RefreshTokenHash" = @p9, "UpdatedAtUtc" = @p10, "UpdatedBy" = @p11
+WHERE "Id" = @p12;
+2026-12-05 21:27:02.690 +06:00 [DBG] Committing transaction.
+2026-12-05 21:27:02.706 +06:00 [DBG] Committed transaction.
+2026-12-05 21:27:02.706 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:02.706 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:02.706 +06:00 [DBG] Disposing transaction.
+2026-12-05 21:27:02.706 +06:00 [DBG] An entity of type 'AuditLog' tracked by 'ErpDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:02.709 +06:00 [DBG] An entity of type 'User' tracked by 'ErpDbContext' changed state from '"Modified"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-05 21:27:02.710 +06:00 [DBG] SaveChanges completed for 'ErpDbContext' with 2 entities written to the database.
+2026-12-05 21:27:02.724 +06:00 [INF] Executing OkObjectResult, writing value of type 'Erp.Application.Modules.Identity.AuthResponse'.
+2026-12-05 21:27:02.810 +06:00 [INF] Executed action dotNetWebApi.Controllers.AuthController.Login (dotNetWebApi) in 1617.0531ms
+2026-12-05 21:27:02.811 +06:00 [INF] Executed endpoint 'dotNetWebApi.Controllers.AuthController.Login (dotNetWebApi)'
+2026-12-05 21:27:02.811 +06:00 [INF] HTTP POST /api/v1/auth/login responded 200 in 1685.9877 ms
+2026-12-05 21:27:02.812 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:27:02.812 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:02.812 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:02.812 +06:00 [INF] Request finished HTTP/1.1 POST http://localhost:5099/api/v1/auth/login - 200 null application/json; charset=utf-8 1709.2477ms
+2026-12-05 21:27:02.829 +06:00 [INF] Application is shutting down...
+2026-12-05 21:27:02.833 +06:00 [DBG] Hosting stopping
+2026-12-05 21:27:02.866 +06:00 [DBG] Hosting stopped
+2026-12-05 21:27:12.560 +06:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-05 21:27:13.992 +06:00 [DBG] The index {'UserId'} was not created on entity type 'UserRole' as the properties are already covered by the index {'UserId', 'RoleId'}.
+2026-12-05 21:27:13.998 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockLevel' as the properties are already covered by the index {'ProductId', 'WarehouseId'}.
+2026-12-05 21:27:13.998 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockMovement' as the properties are already covered by the index {'ProductId', 'OccurredAtUtc'}.
+2026-12-05 21:27:14.659 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:27:14.726 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:27:14.804 +06:00 [DBG] Created DbConnection. (74ms).
+2026-12-05 21:27:14.825 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:15.096 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:15.174 +06:00 [INF] Executed DbCommand (47ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-05 21:27:15.344 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:15.359 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (8ms).
+2026-12-05 21:27:15.390 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:15.391 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:15.421 +06:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-12-05 21:27:15.426 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:15.426 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:15.540 +06:00 [DBG] Compiling query expression: 
+'DbSet<Role>()
+    .Select(r => r.Name)'
+2026-12-05 21:27:16.213 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:27:16.275 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.275 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.280 +06:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Name"
+FROM "Roles" AS r
+WHERE NOT (r."IsDeleted")
+2026-12-05 21:27:16.323 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.323 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:16.332 +06:00 [DBG] Compiling query expression: 
+'DbSet<Account>()
+    .Select(a => a.Code)'
+2026-12-05 21:27:16.355 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:27:16.357 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.357 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.360 +06:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Code"
+FROM "Accounts" AS a
+WHERE NOT (a."IsDeleted")
+2026-12-05 21:27:16.361 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.361 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:16.375 +06:00 [DBG] Compiling query expression: 
+'DbSet<User>()
+    .Any(u => u.Email == @adminEmail)'
+2026-12-05 21:27:16.419 +06:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail))) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail)), 
+            False, 
+            Parameter
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+            True, 
+            null, 
+            default(IPropertyBase), 
+            (dataReader, indexMap) => dataReader.GetBoolean(0)
+        ) }], 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-05 21:27:16.450 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.450 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.486 +06:00 [INF] Executed DbCommand (23ms) [Parameters=[@adminEmail='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted") AND u."Email" = @adminEmail)
+2026-12-05 21:27:16.496 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.496 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:27:16.510 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:27:16.516 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:27:16.519 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (2ms).
+2026-12-05 21:27:16.781 +06:00 [DBG] Hosting starting
+2026-12-05 21:27:16.793 +06:00 [INF] User profile is available. Using '/home/md-saidul-bashar/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-12-05 21:27:17.002 +06:00 [INF] Now listening on: http://localhost:5049
+2026-12-05 21:27:17.002 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 21:27:17.003 +06:00 [INF] Hosting environment: Development
+2026-12-05 21:27:17.003 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/dotNetWebApi
+2026-12-05 21:27:17.003 +06:00 [DBG] Hosting started
+2026-12-05 21:27:17.494 +06:00 [INF] Application is shutting down...
+2026-12-05 21:27:17.495 +06:00 [DBG] Hosting stopping
+2026-12-05 21:27:17.517 +06:00 [DBG] Hosting stopped
+2026-12-05 21:29:55.023 +06:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-05 21:29:56.692 +06:00 [DBG] The index {'UserId'} was not created on entity type 'UserRole' as the properties are already covered by the index {'UserId', 'RoleId'}.
+2026-12-05 21:29:56.697 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockLevel' as the properties are already covered by the index {'ProductId', 'WarehouseId'}.
+2026-12-05 21:29:56.697 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockMovement' as the properties are already covered by the index {'ProductId', 'OccurredAtUtc'}.
+2026-12-05 21:29:57.328 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:29:57.388 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:29:57.456 +06:00 [DBG] Created DbConnection. (62ms).
+2026-12-05 21:29:57.475 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:57.714 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:57.790 +06:00 [INF] Executed DbCommand (46ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-05 21:29:57.894 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:57.908 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (7ms).
+2026-12-05 21:29:57.932 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:57.933 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:57.958 +06:00 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-12-05 21:29:57.962 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:57.962 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:29:58.047 +06:00 [DBG] Compiling query expression: 
+'DbSet<Role>()
+    .Select(r => r.Name)'
+2026-12-05 21:29:58.692 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:29:58.758 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.758 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.762 +06:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Name"
+FROM "Roles" AS r
+WHERE NOT (r."IsDeleted")
+2026-12-05 21:29:58.798 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.798 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:29:58.804 +06:00 [DBG] Compiling query expression: 
+'DbSet<Account>()
+    .Select(a => a.Code)'
+2026-12-05 21:29:58.824 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:29:58.825 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.826 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.828 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Code"
+FROM "Accounts" AS a
+WHERE NOT (a."IsDeleted")
+2026-12-05 21:29:58.829 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.829 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:29:58.846 +06:00 [DBG] Compiling query expression: 
+'DbSet<User>()
+    .Any(u => u.Email == @adminEmail)'
+2026-12-05 21:29:58.894 +06:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail))) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail)), 
+            False, 
+            Parameter
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+            True, 
+            null, 
+            default(IPropertyBase), 
+            (dataReader, indexMap) => dataReader.GetBoolean(0)
+        ) }], 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-05 21:29:58.924 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.924 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.957 +06:00 [INF] Executed DbCommand (22ms) [Parameters=[@adminEmail='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted") AND u."Email" = @adminEmail)
+2026-12-05 21:29:58.964 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.964 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:29:58.975 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:29:58.979 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:29:58.981 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (1ms).
+2026-12-05 21:29:59.249 +06:00 [DBG] Hosting starting
+2026-12-05 21:29:59.264 +06:00 [INF] User profile is available. Using '/home/md-saidul-bashar/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-12-05 21:29:59.470 +06:00 [INF] Now listening on: http://localhost:5049
+2026-12-05 21:29:59.471 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 21:29:59.472 +06:00 [INF] Hosting environment: Development
+2026-12-05 21:29:59.472 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/dotNetWebApi
+2026-12-05 21:29:59.472 +06:00 [DBG] Hosting started
+2026-12-05 21:30:00.234 +06:00 [INF] Request starting HTTP/1.1 GET http://localhost:5049/health/ready - null null
+2026-12-05 21:30:00.430 +06:00 [INF] Executing endpoint 'Health checks'
+2026-12-05 21:30:00.434 +06:00 [DBG] Running health checks
+2026-12-05 21:30:00.443 +06:00 [DBG] Running health check database
+2026-12-05 21:30:00.486 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:30:00.493 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:30:00.493 +06:00 [DBG] Created DbConnection. (0ms).
+2026-12-05 21:30:00.493 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:30:00.493 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:30:00.495 +06:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-12-05 21:30:00.495 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:30:00.496 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:30:00.508 +06:00 [DBG] Health check database with status "Healthy" completed after 57.3638ms with message 'null'
+2026-12-05 21:30:00.512 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:30:00.516 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:30:00.518 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (1ms).
+2026-12-05 21:30:00.532 +06:00 [DBG] Health check processing with combined status "Healthy" completed after 92.5733ms
+2026-12-05 21:30:00.674 +06:00 [INF] Executed endpoint 'Health checks'
+2026-12-05 21:30:00.681 +06:00 [INF] HTTP GET /health/ready responded 200 in 321.8588 ms
+2026-12-05 21:30:00.688 +06:00 [INF] Request finished HTTP/1.1 GET http://localhost:5049/health/ready - 200 null application/json 457.6218ms
+2026-12-05 21:37:56.414 +06:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-05 21:37:57.586 +06:00 [DBG] The index {'UserId'} was not created on entity type 'UserRole' as the properties are already covered by the index {'UserId', 'RoleId'}.
+2026-12-05 21:37:57.590 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockLevel' as the properties are already covered by the index {'ProductId', 'WarehouseId'}.
+2026-12-05 21:37:57.591 +06:00 [DBG] The index {'ProductId'} was not created on entity type 'StockMovement' as the properties are already covered by the index {'ProductId', 'OccurredAtUtc'}.
+2026-12-05 21:37:58.115 +06:00 [DBG] Entity Framework Core 10.0.15 initialized 'ErpDbContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.4+fe1109ecf52646ed6fc718a9a233353ef2e7baf9' with options: MigrationsAssembly=Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null 
+2026-12-05 21:37:58.184 +06:00 [DBG] Creating DbConnection.
+2026-12-05 21:37:58.251 +06:00 [DBG] Created DbConnection. (62ms).
+2026-12-05 21:37:58.270 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:58.503 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:58.573 +06:00 [INF] Executed DbCommand (43ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-05 21:37:58.665 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:58.680 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (7ms).
+2026-12-05 21:37:58.704 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:58.705 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:58.731 +06:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-12-05 21:37:58.735 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:58.736 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:37:58.816 +06:00 [DBG] Compiling query expression: 
+'DbSet<Role>()
+    .Select(r => r.Name)'
+2026-12-05 21:37:59.333 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT r.Name
+        FROM Roles AS r
+        WHERE r.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:37:59.401 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.402 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.406 +06:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Name"
+FROM "Roles" AS r
+WHERE NOT (r."IsDeleted")
+2026-12-05 21:37:59.441 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.441 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:37:59.448 +06:00 [DBG] Compiling query expression: 
+'DbSet<Account>()
+    .Select(a => a.Code)'
+2026-12-05 21:37:59.467 +06:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<string>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            EmptyProjectionMember -> 0
+        SELECT a.Code
+        FROM Accounts AS a
+        WHERE a.IsDeleted == FALSE, 
+        False, 
+        Parameter
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+        False, 
+        null, 
+        default(IPropertyBase), 
+        (dataReader, indexMap) => (object)dataReader.GetString(0)
+    ) }], 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        string value1;
+        value1 = (string)dataReader.GetFieldValue<object>(0);
+        return value1;
+    }, 
+    contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-05 21:37:59.469 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.469 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.472 +06:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Code"
+FROM "Accounts" AS a
+WHERE NOT (a."IsDeleted")
+2026-12-05 21:37:59.473 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.473 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:37:59.487 +06:00 [DBG] Compiling query expression: 
+'DbSet<User>()
+    .Any(u => u.Email == @adminEmail)'
+2026-12-05 21:37:59.531 +06:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail))) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE (u.IsDeleted == FALSE) && (u.Email == @adminEmail)), 
+            False, 
+            Parameter
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+            True, 
+            null, 
+            default(IPropertyBase), 
+            (dataReader, indexMap) => dataReader.GetBoolean(0)
+        ) }], 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: Erp.Infrastructure.Persistence.ErpDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-05 21:37:59.560 +06:00 [DBG] Opening connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.561 +06:00 [DBG] Opened connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.594 +06:00 [INF] Executed DbCommand (21ms) [Parameters=[@adminEmail='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted") AND u."Email" = @adminEmail)
+2026-12-05 21:37:59.601 +06:00 [DBG] Closing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.602 +06:00 [DBG] Closed connection to database 'erp_db' on server 'tcp://localhost:5432' (0ms).
+2026-12-05 21:37:59.612 +06:00 [DBG] 'ErpDbContext' disposed.
+2026-12-05 21:37:59.617 +06:00 [DBG] Disposing connection to database 'erp_db' on server 'tcp://localhost:5432'.
+2026-12-05 21:37:59.619 +06:00 [DBG] Disposed connection to database 'erp_db' on server 'tcp://localhost:5432' (1ms).
+2026-12-05 21:37:59.865 +06:00 [DBG] Hosting starting
+2026-12-05 21:37:59.880 +06:00 [INF] User profile is available. Using '/home/md-saidul-bashar/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-12-05 21:38:00.061 +06:00 [INF] Now listening on: http://localhost:5049
+2026-12-05 21:38:00.062 +06:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 21:38:00.063 +06:00 [INF] Hosting environment: Development
+2026-12-05 21:38:00.063 +06:00 [INF] Content root path: /home/md-saidul-bashar/Documents/work/dotNetWebApi
+2026-12-05 21:38:00.063 +06:00 [DBG] Hosting started
+2026-12-05 21:38:55.738 +06:00 [INF] Request starting HTTP/1.1 GET http://localhost:5049/api/v1/sales - null null
+2026-12-05 21:38:55.929 +06:00 [INF] HTTP GET /api/v1/sales responded 404 in 67.1027 ms
+2026-12-05 21:38:55.939 +06:00 [INF] Request finished HTTP/1.1 GET http://localhost:5049/api/v1/sales - 404 0 null 205.2604ms
+2026-12-05 21:38:55.945 +06:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5049/api/v1/sales, Response status code: 404

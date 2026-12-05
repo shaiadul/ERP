@@ -1,0 +1,26 @@
+@HostAddress = http://localhost:5049
+
+### Health check
+GET {{HostAddress}}/health/ready
+
+### Login as seeded Admin (Development)
+# @name login
+POST {{HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@erp.local",
+  "password": "Admin@12345!"
+}
+
+### Get current user profile
+GET {{HostAddress}}/api/v1/auth/me
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### List Chart of Accounts
+GET {{HostAddress}}/api/v1/accounting/accounts
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### List Products
+GET {{HostAddress}}/api/v1/inventory/products
+Authorization: Bearer {{login.response.body.accessToken}}

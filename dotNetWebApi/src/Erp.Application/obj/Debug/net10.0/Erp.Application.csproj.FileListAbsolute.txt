@@ -1,0 +1,15 @@
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/bin/Debug/net10.0/Erp.Application.deps.json
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/bin/Debug/net10.0/Erp.Application.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/bin/Debug/net10.0/Erp.Application.pdb
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/bin/Debug/net10.0/Erp.Domain.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/bin/Debug/net10.0/Erp.Domain.pdb
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Application.csproj.AssemblyReference.cache
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Application.GeneratedMSBuildEditorConfig.editorconfig
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Application.AssemblyInfoInputs.cache
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Application.AssemblyInfo.cs
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Application.csproj.CoreCompileInputs.cache
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Appl.31B987F0.Up2Date
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Application.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/refint/Erp.Application.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/Erp.Application.pdb
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Application/obj/Debug/net10.0/ref/Erp.Application.dll

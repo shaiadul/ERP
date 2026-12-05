@@ -1,0 +1,17 @@
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infrastructure.csproj.AssemblyReference.cache
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infrastructure.AssemblyInfoInputs.cache
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infrastructure.AssemblyInfo.cs
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infrastructure.csproj.CoreCompileInputs.cache
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/bin/Debug/net10.0/Erp.Infrastructure.deps.json
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/bin/Debug/net10.0/Erp.Infrastructure.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/bin/Debug/net10.0/Erp.Infrastructure.pdb
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/bin/Debug/net10.0/Erp.Application.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/bin/Debug/net10.0/Erp.Domain.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/bin/Debug/net10.0/Erp.Application.pdb
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/bin/Debug/net10.0/Erp.Domain.pdb
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infr.597F2FC8.Up2Date
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infrastructure.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/refint/Erp.Infrastructure.dll
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/Erp.Infrastructure.pdb
+/home/md-saidul-bashar/Documents/work/dotNetWebApi/src/Erp.Infrastructure/obj/Debug/net10.0/ref/Erp.Infrastructure.dll

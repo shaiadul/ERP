@@ -1,0 +1,6 @@
+{
+  "dotNetWebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/md-saidul-bashar\/Documents\/work\/dotNetWebApi",
+  "Erp.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/md-saidul-bashar\/Documents\/work\/dotNetWebApi\/src\/Erp.Application",
+  "Erp.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/md-saidul-bashar\/Documents\/work\/dotNetWebApi\/src\/Erp.Domain",
+  "Erp.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/md-saidul-bashar\/Documents\/work\/dotNetWebApi\/src\/Erp.Infrastructure"
+}
